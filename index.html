@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Liang-Yu Lai Web</title>
-<meta name="description" content="Investment portfolio of Liang-Yu Lai: a £250m NAV facility against HgCapital Trust's fund interests, TeamSystem leveraged credit, a Beatrice offshore wind stake priced against NAV, research on portfolio dependence, and a crude oil reporting workflow in which an AI draft is checked figure by figure against source. Independent public-information and academic work.">
+<meta name="description" content="Investment portfolio of Liang-Yu Lai: a £250m NAV facility against HgCapital Trust's fund interests, TeamSystem leveraged credit, a Beatrice offshore wind stake priced against NAV, research on portfolio dependence, an undisclosed acquisition price rebuilt from filings (7IM / CPN Group), and a crude oil reporting workflow in which an AI draft is checked figure by figure against source. Independent public-information and academic work.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="author" content="Liang-Yu Lai">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Liang-Yu Lai Portfolio">
-<meta property="og:description" content="Investment portfolio of Liang-Yu Lai: a £250m NAV facility against HgCapital Trust's fund interests, TeamSystem leveraged credit, a Beatrice offshore wind stake priced against NAV, research on portfolio dependence, and a crude oil reporting workflow in which an AI draft is checked figure by figure against source. Independent public-information and academic work.">
+<meta property="og:description" content="Investment portfolio of Liang-Yu Lai: a £250m NAV facility against HgCapital Trust's fund interests, TeamSystem leveraged credit, a Beatrice offshore wind stake priced against NAV, research on portfolio dependence, an undisclosed acquisition price rebuilt from filings (7IM / CPN Group), and a crude oil reporting workflow in which an AI draft is checked figure by figure against source. Independent public-information and academic work.">
 <meta property="og:url" content="https://xchl88.github.io/">
 <meta property="og:image" content="https://xchl88.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Liang-Yu Lai investment portfolio: HgCapital Trust NAV facility (Approvable to £250m), TeamSystem credit (Approve), Beatrice stake (Do not match), equity dependence research, crude oil data and AI reporting workflow">
+<meta property="og:image:alt" content="Liang-Yu Lai investment portfolio: HgCapital Trust NAV facility (Approvable to £250m), TeamSystem credit (Approve), Beatrice stake (Do not match), equity dependence research, 7IM / CPN deal review (Full but defensible), crude oil data and AI reporting workflow">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Liang-Yu Lai Portfolio">
 <meta name="twitter:image" content="https://xchl88.github.io/og.png">
@@ -290,6 +290,7 @@ figure.chart{margin:0;padding:1.042rem 1.042rem 0.833rem;border:1px solid var(--
 .dot.price{background:var(--hold)}
 .dot.ring{background:var(--sheet);border:2px solid var(--accent)}
 .band{position:absolute;left:var(--x);width:var(--w);top:1px;bottom:1px;background:var(--accent-soft);border:1px solid var(--accent);border-radius:0.156rem}
+.band.muted{background:var(--rule-2);border-color:var(--bar-muted)}
 .axis{position:relative;height:1.1rem;font-size:.7rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
 .axis span{position:absolute;left:var(--x);transform:translateX(-50%);white-space:nowrap}
 .axis span.first{transform:none}
@@ -487,7 +488,7 @@ details.prov summary svg{width:.95rem;height:.95rem}
   .block-head{margin-bottom:14px}
   .block-head h2{font-size:2.4rem}
   .kicker .no{font-size:2.2rem}
-  .cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
   .card{padding:12px 14px 14px;gap:8px;transform:none}
   .card .kfig b{font-size:2.1rem}
   .case{break-before:page;margin-top:0;border:0;border-radius:0;padding:0;background:transparent}
@@ -565,6 +566,7 @@ details.prov summary svg{width:.95rem;height:.95rem}
       <a class="case-link" href="#teamsystem">Credit</a>
       <a class="case-link" href="#beatrice">Value</a>
       <a class="case-link" href="#dependence">Portfolio</a>
+      <a class="case-link" href="#cpn-deal">M&amp;A</a>
       <a class="case-link" href="#crude-oil">Data &amp; AI</a>
       <a href="#method">Method</a>
       <a href="#disclosure">Disclosure</a>
@@ -602,7 +604,7 @@ details.prov summary svg{width:.95rem;height:.95rem}
   <div class="hero-grid">
     <div class="hero-main">
       <h1 class="hero-name"><span class="sr-only">Liang-Yu Lai</span><svg viewBox="-2.8 0 629.6 80.3" aria-hidden="true" focusable="false"><text x="-4.1" y="76.53" textLength="443.37" lengthAdjust="spacingAndGlyphs">LIANGYU</text><text x="471.02" y="76.53" textLength="158.09" lengthAdjust="spacingAndGlyphs">LAI</text></svg></h1>
-      <p class="lede">Four cases that show how I underwrite: a NAV facility against a portfolio of fund interests, a sponsor-backed credit, a stake priced against NAV, and research on how portfolio dependence is measured. A fifth project builds a weekly oil market brief that an AI drafts and a script checks, figure by figure, against its sources. Each sets out the question, the result and the numbers behind it.</p>
+      <p class="lede">Five cases that show how I underwrite and value: a NAV facility against a portfolio of fund interests, a sponsor-backed credit, a stake priced against NAV, research on how portfolio dependence is measured, and an undisclosed acquisition price rebuilt from filings. A sixth project builds a weekly oil market brief that an AI drafts and a script checks, figure by figure, against its sources. Each sets out the question, the result and the numbers behind it.</p>
       <p class="print-only print-note">Live version, with a one-page summary for each case: xchl88.github.io</p>
     </div>
     <dl class="contact">
@@ -616,7 +618,7 @@ details.prov summary svg{width:.95rem;height:.95rem}
   <aside class="notice" aria-label="Read this first">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
     <div class="label">Read this first</div>
-    <p>The HgCapital Trust, TeamSystem and Beatrice cases are independent analyses of public information, written as shadow committee memos. TeamSystem and Beatrice were written after the real decisions had been made; HgCapital Trust has not sought the facility analysed. I did not work on any of these transactions, and no company, sponsor, fund or adviser reviewed this work. The dependence case is my UCL MSc dissertation, built on licensed market data. The crude oil reports were built after their dates under a strict as-of rule, using only data and news public at each date; none was published in real time.</p>
+    <p>The HgCapital Trust, TeamSystem and Beatrice cases are independent analyses of public information, written as shadow committee memos. TeamSystem and Beatrice were written after the real decisions had been made; HgCapital Trust has not sought the facility analysed. The 7IM / CPN case is a post-deal review of a completed acquisition whose price was not disclosed; every price figure in it is my estimate from public filings. I did not work on any of these transactions, and no company, sponsor, fund or adviser reviewed this work. The dependence case is my UCL MSc dissertation, built on licensed market data. The crude oil reports were built after their dates under a strict as-of rule, using only data and news public at each date; none was published in real time.</p>
   </aside>
   </div></div></div>
 </header>
@@ -630,7 +632,8 @@ details.prov summary svg{width:.95rem;height:.95rem}
     <li><a href="#teamsystem"><span class="pn" aria-hidden="true">02</span><span class="pt"><span class="pl">Credit</span>TeamSystem €700m senior secured notes</span></a></li>
     <li><a href="#beatrice"><span class="pn" aria-hidden="true">03</span><span class="pt"><span class="pl">Value</span>Beatrice 17.5% stake at £155m</span></a></li>
     <li><a href="#dependence"><span class="pn" aria-hidden="true">04</span><span class="pt"><span class="pl">Portfolio</span>Equity market dependence at two horizons</span></a></li>
-    <li><a href="#crude-oil"><span class="pn" aria-hidden="true">05</span><span class="pt"><span class="pl">Data &amp; AI</span>Crude oil data and AI reporting workflow</span></a></li>
+    <li><a href="#cpn-deal"><span class="pn" aria-hidden="true">05</span><span class="pt"><span class="pl">M&amp;A</span>7IM's acquisition of CPN Group</span></a></li>
+    <li><a href="#crude-oil"><span class="pn" aria-hidden="true">06</span><span class="pt"><span class="pl">Data &amp; AI</span>Crude oil data and AI reporting workflow</span></a></li>
   </ol>
   <div class="proj-more"><a href="#cases">Overview</a><a href="#method">Method</a><a href="#disclosure">Disclosure</a></div>
 </nav>
@@ -639,7 +642,7 @@ details.prov summary svg{width:.95rem;height:.95rem}
 <section class="block" id="cases" aria-labelledby="q-head">
   <div class="block-head">
     <h2 id="q-head">What the cases test</h2>
-    <p>Lending against a private equity portfolio raises three questions: what ranks ahead of the equity, whether a reported NAV is a price a buyer will pay, and how diversified the portfolio really is. The NAV facility case works through all three on one facility; each of the next three takes one, on a real asset or market. The fifth project is about the reporting behind the analysis: a weekly market brief drafted by AI and checked against its sources before review.</p>
+    <p>Lending against a private equity portfolio raises three questions: what ranks ahead of the equity, whether a reported NAV is a price a buyer will pay, and how diversified the portfolio really is. The NAV facility case works through all three on one facility; each of the next three takes one, on a real asset or market. The fifth case turns to M&amp;A: what a strategic buyer paid for an acquisition whose price was never disclosed, and what it has to believe. The sixth project is about the reporting behind the analysis: a weekly market brief drafted by AI and checked against its sources before review.</p>
   </div>
   <div class="cards">
     <div class="card go">
@@ -670,8 +673,15 @@ details.prov summary svg{width:.95rem;height:.95rem}
       <span class="tag">Academic research</span>
       <div class="kfig"><span class="verdict">Horizon matters</span><b>+0.17</b><span class="cap">Weekly minus daily correlation, cross-time-zone pairs (95% CI +0.14 to +0.20)</span></div>
     </div>
-    <div class="card data wide">
-      <div class="card-top"><span class="label">Data &amp; AI</span><span class="idx" aria-hidden="true">05</span></div>
+    <div class="card hold">
+      <div class="card-top"><span class="label">M&amp;A</span><span class="idx" aria-hidden="true">05</span></div>
+      <p class="q">What did a buyer pay when the price was never disclosed, and what does it have to believe?</p>
+      <h3><a href="#cpn-deal">7IM's acquisition of CPN Group<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></h3>
+      <span class="tag">Public-information case</span>
+      <div class="kfig"><span class="verdict">Full but defensible</span><b>£25.7m</b><span class="cap">Estimated price, midpoint of £23.3–28.0m; 13.4x EBITDA against £16.0m standalone value</span></div>
+    </div>
+    <div class="card data">
+      <div class="card-top"><span class="label">Data &amp; AI</span><span class="idx" aria-hidden="true">06</span></div>
       <p class="q">Can an AI draft a weekly market brief whose numbers can be trusted?</p>
       <h3><a href="#crude-oil">Crude oil data and AI reporting workflow<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></h3>
       <span class="tag">Independent project</span>
@@ -968,11 +978,81 @@ details.prov summary svg{width:.95rem;height:.95rem}
   </details>
 </article>
 
+<!-- ============================ 7IM / CPN ============================ -->
+<article class="case hold" id="cpn-deal" aria-labelledby="cpn-title">
+  <div class="case-head">
+    <div>
+      <div class="kicker"><span class="no" aria-hidden="true">05</span><span class="label">M&amp;A</span></div>
+      <h2 id="cpn-title">7IM's acquisition of CPN Group: an undisclosed price, rebuilt from filings</h2>
+      <div class="chips"><span class="chip pub">Public-information case</span><span class="chip">Post-deal review</span><span class="chip">As of 17 November 2026</span></div>
+    </div>
+    <a class="pdf-btn" href="pdf/LiangYuLai_7IM_CPN_Deal_Summary.pdf" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>One-page summary · PDF</a>
+  </div>
+
+  <dl class="decision">
+    <div><dt class="label">Question</dt><dd class="question">What did 7IM most likely pay for CPN Group, and what does that price require it to believe?</dd></div>
+    <div><dt class="label">The call</dt><dd><span class="verdict">Full but defensible</span><p class="call-text">Market multiples, 7IM's own 2025 deals and the filing trail overlap at £23.3–28.0m: 3.85x recurring revenue and 13.4x EBITDA. CPN alone is worth about £16.0m, so the price needs synergies: at the £25.7m midpoint 7IM breaks even only if 40–66% of CPN's £750m of client assets move onto its platform, where Consumer Duty bites.</p></dd></div>
+  </dl>
+
+  <dl class="figs">
+    <div class="fig"><dt>£23.3–28.0m</dt><dd>Estimated price, where three independent routes to it overlap</dd></div>
+    <div class="fig"><dt>13.4x</dt><dd>EBITDA multiple at the £25.7m midpoint, against 8.0x on a DCF of CPN's own cash flows</dd></div>
+    <div class="fig"><dt>40–66%</dt><dd>Client assets that must move onto the 7IM Platform for the midpoint to break even (multiples, DCF)</dd></div>
+    <div class="fig"><dt>£16.4m</dt><dd>Most a private-equity buyer could pay at a 20% return; matching 7IM would need a 17.2x exit</dd></div>
+  </dl>
+
+  <div class="case-body">
+    <dl class="aside">
+      <div><dt class="label">Context</dt><dd>On 27 February 2026 7IM bought CPN Group, a Chichester financial planner with over £750m of client assets, more than 2,800 clients and two funds. No price was disclosed.</dd></div>
+      <div><dt class="label">First data point</dt><dd>CPN's funds went from £15.1m of net inflows in H1 2025 to £3.7m of net outflows in H1 2026, the first half after they were renamed and handed to 7IM.</dd></div>
+    </dl>
+    <div class="main-col">
+      <figure class="chart" aria-labelledby="cpn-chart-t">
+        <div class="chart-title" id="cpn-chart-t">Price evidence against what CPN is worth on its own, £m</div>
+        <div class="legend"><span><i style="background:var(--accent)"></i>Evidence of price</span><span><i style="background:var(--bar-muted)"></i>CPN on its own</span><span><i style="background:var(--hold)"></i>Midpoint £25.7m (dashed line)</span></div>
+        <div class="rows" style="--ref:52.205%">
+          <div class="brow"><div class="blabel">A · Market recurring-revenue multiples, 3.5–4.2x</div><div class="track line ref"><span class="band" style="--x:44.429%;--w:15.553%"></span></div><div class="bval">23.3–28.0</div></div>
+          <div class="brow"><div class="blabel">A′ · 7IM's own 2025 deals, 3.1x cash to 5.5x with deferred</div><div class="track line ref"><span class="band" style="--x:35.704%;--w:52.578%"></span></div><div class="bval">20.7–36.5</div></div>
+          <div class="brow"><div class="blabel">C · Filing trail: fund leg alone, then plus 7IM's completion-day equity raise</div><div class="track line ref"><span class="band" style="--x:8.492%;--w:67.233%"></span></div><div class="bval">12.5–32.7</div></div>
+          <div class="brow"><div class="blabel">B · EBITDA multiples, 6.7–10x: CPN on its own</div><div class="track line ref"><span class="band muted" style="--x:9.479%;--w:21.087%"></span></div><div class="bval">12.8–19.2</div></div>
+          <div class="brow"><div class="blabel">DCF of CPN's own cash flows, 12.2% ±1 point</div><div class="track line ref"><span class="band muted" style="--x:13.336%;--w:10.186%"></span></div><div class="bval">14.0–17.1</div></div>
+          <div class="brow"><div class="blabel">Most a private-equity buyer pays at a 20% return</div><div class="track line ref"><span class="dot ring" style="--x:21.411%"></span></div><div class="bval">16.4</div></div>
+          <div class="brow" aria-hidden="true"><div class="axis"><span class="first" style="--x:0%">10</span><span class="minor" style="--x:16.667%">15</span><span class="mid" style="--x:33.333%">20</span><span class="minor" style="--x:50%">25</span><span style="--x:66.667%">30</span><span class="minor" style="--x:83.333%">35</span><span class="last" style="--x:100%">40</span></div><div></div></div>
+        </div>
+        <div class="atpricing"><span class="label">Value to 7IM with synergies, 50% migration</span><span class="ap-vals">£26.2m on multiples · £24.9m on a DCF · 11.9% implied return</span></div>
+        <figcaption>My model. A, A′ and C are evidence of price and their overlap is the estimate; the bottom three value CPN without synergies.</figcaption>
+      </figure>
+
+      <div class="drivers">
+        <h3>What drove the call</h3>
+        <ul>
+          <li>Revenue rebuilt from filings: £4.5m of advice fees (my 0.60% assumption, which reconciles with the £1.39m taxable profit implied by CPN's tax creditor) plus £2.17m of fund fees.</li>
+          <li>The gap is the finding: 3.85x revenue at a 28.8% margin is 13.4x EBITDA, above the 8–10x paid for quality firms in 2025. The premium is cost savings 7IM can bank (£1.0m a year) and platform fees it has to earn client by client.</li>
+          <li>Structure moves part of the risk: deferring 40% to year 2, trued up to retained revenue, cuts the downside shortfall from £10.1m to £4.9m and lifts the base return from 11.9% to 12.8%. It is not tied to migration, which would reward steering clients in-house.</li>
+        </ul>
+      </div>
+
+      <div class="why">
+        <h3>Why it matters for deal teams</h3>
+        <p>Many UK wealth bolt-on prices are never disclosed, but filings leave a trail. Pricing the deal three ways, then asking what the buyer must believe, turns an undisclosed number into a synergy case that can be tested, with one migration parameter driving both the value and the Consumer Duty risk.</p>
+      </div>
+    </div>
+  </div>
+
+  <details class="prov">
+    <summary><span>Sources and work product<span class="hint">13-page memo, Excel model</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="prov-body">
+      <div><h3>Sources</h3><p>Companies House filings (CPN and three 7IM companies); IFSL 7IM OEIC reports; 7IM Holdings FY2025 report; Gunner &amp; Co, IFA Magazine and Heligan multiples; trade press; FCA Register and ongoing-advice review; Bank of England; Tradeweb; HMRC.</p></div>
+      <div><h3>Work product</h3><p>13-page memo with appendices (DCF, structure and scenarios, LBO, due diligence and integration) and a 949-firm bolt-on screen. Excel model with 21 checks, recalculated in Excel; every memo figure traced by script.</p></div>
+    </div>
+  </details>
+</article>
+
 <!-- ============================ Crude oil data and AI reporting workflow ============================ -->
 <article class="case data" id="crude-oil" aria-labelledby="oil-title">
   <div class="case-head">
     <div>
-      <div class="kicker"><span class="no" aria-hidden="true">05</span><span class="label">Data &amp; AI</span></div>
+      <div class="kicker"><span class="no" aria-hidden="true">06</span><span class="label">Data &amp; AI</span></div>
       <h2 id="oil-title">Crude oil data and AI reporting workflow</h2>
       <div class="chips"><span class="chip pub">Independent project</span><span class="chip">Python · Claude API · Data Studio</span><span class="chip">Reports 30 September – 21 October 2026</span></div>
     </div>
@@ -1055,10 +1135,11 @@ details.prov summary svg{width:.95rem;height:.95rem}
 <section class="block" id="disclosure" aria-labelledby="d-head">
   <div class="block-head"><h2 id="d-head">Disclosure</h2></div>
   <div class="cols">
-    <div class="item"><p><b>Independent work.</b> Not commissioned, reviewed or endorsed by HgCapital Trust, Hg, TeamSystem, Hellman &amp; Friedman, TRIG, Equitix, or any lender or bookrunner. No non-public information was used.</p></div>
+    <div class="item"><p><b>Independent work.</b> Not commissioned, reviewed or endorsed by HgCapital Trust, Hg, TeamSystem, Hellman &amp; Friedman, TRIG, Equitix, 7IM, CPN Group, or any lender or bookrunner. No non-public information was used.</p></div>
     <div class="item"><p><b>Shadow format.</b> "Approvable", "Approve" and "Do not match" are my analytical conclusions, written in committee-memo form. The real decisions had already been made: the TeamSystem notes priced on 23 June 2026, and Equitix exercised its pre-emption right (TRIG RNS, 15 June 2026). HgCapital Trust has a £450m bank RCF and has not sought the NAV facility analysed here.</p></div>
     <div class="item"><p><b>Not advice.</b> Nothing here is investment advice or an offer of any security.</p></div>
     <div class="item"><p><b>Fixed dates.</b> Figures are as of the dates shown and are not updated for later market moves.</p></div>
+    <div class="item"><p><b>Estimated price.</b> 7IM completed its acquisition of CPN Group on 27 February 2026 without disclosing the price. The £23.3–28.0m range is my estimate from filings and market multiples; the business-combination note in 7IM Holdings' FY2026 accounts should show the actual consideration.</p></div>
   </div>
 </section>
 
