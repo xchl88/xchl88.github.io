@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Liang-Yu Lai Web</title>
-<meta name="description" content="Investment portfolio of Liang-Yu Lai: a £250m NAV facility against HgCapital Trust's fund interests, TeamSystem leveraged credit, a Beatrice offshore wind stake priced against NAV, and research on portfolio dependence. Independent public-information and academic work.">
+<meta name="description" content="Investment portfolio of Liang-Yu Lai: a £250m NAV facility against HgCapital Trust's fund interests, TeamSystem leveraged credit, a Beatrice offshore wind stake priced against NAV, research on portfolio dependence, and a crude oil reporting workflow in which an AI draft is checked figure by figure against source. Independent public-information and academic work.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="author" content="Liang-Yu Lai">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Liang-Yu Lai Portfolio">
-<meta property="og:description" content="Investment portfolio of Liang-Yu Lai: a £250m NAV facility against HgCapital Trust's fund interests, TeamSystem leveraged credit, a Beatrice offshore wind stake priced against NAV, and research on portfolio dependence. Independent public-information and academic work.">
+<meta property="og:description" content="Investment portfolio of Liang-Yu Lai: a £250m NAV facility against HgCapital Trust's fund interests, TeamSystem leveraged credit, a Beatrice offshore wind stake priced against NAV, research on portfolio dependence, and a crude oil reporting workflow in which an AI draft is checked figure by figure against source. Independent public-information and academic work.">
 <meta property="og:url" content="https://xchl88.github.io/">
 <meta property="og:image" content="https://xchl88.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Liang-Yu Lai investment portfolio: HgCapital Trust NAV facility (Approvable to £250m), TeamSystem credit (Approve), Beatrice stake (Do not match), equity dependence research">
+<meta property="og:image:alt" content="Liang-Yu Lai investment portfolio: HgCapital Trust NAV facility (Approvable to £250m), TeamSystem credit (Approve), Beatrice stake (Do not match), equity dependence research, crude oil data and AI reporting workflow">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Liang-Yu Lai Portfolio">
 <meta name="twitter:image" content="https://xchl88.github.io/og.png">
@@ -43,7 +43,7 @@
   --ink:#1C1517; --ink-2:#4A4245; --ink-3:#6A6265;
   --rule:#DAD9DC; --rule-2:#EEEDEF;
   --accent:#7B1E34; --accent-strong:#5E1426; --accent-soft:#FBF6DC;
-  --go:#2D6A4F; --go-soft:#E3F0E8; --hold:#9A5207; --hold-soft:#F8ECDD;
+  --go:#2D6A4F; --go-soft:#E3F0E8; --hold:#9A5207; --hold-soft:#F8ECDD; --data:#2F5871; --data-soft:#E4EDF3;
   --bar-muted:#B9B6B8;
   --cover:#4A1527; --cover-deep:#2E0C17; --cover-2:#0A0A0A; --cover-ink:#F5EDB8; --cover-ink-2:#E2D7A2;
   --cover-rule:rgba(245,237,184,.22); --cover-mark:#EED96A;
@@ -66,7 +66,7 @@
     --ink:#F0EBEB; --ink-2:#C2B9BA; --ink-3:#9E9496;
     --rule:#332D30; --rule-2:#241F22;
     --accent:#EAD46A; --accent-strong:#F6E8A2; --accent-soft:#3A1A22;
-    --go:#86D0A8; --go-soft:#13291E; --hold:#F0AE6E; --hold-soft:#35240F;
+    --go:#86D0A8; --go-soft:#13291E; --hold:#F0AE6E; --hold-soft:#35240F; --data:#93BDD8; --data-soft:#14232D;
     --bar-muted:#574F52;
     --cover:#3D1222; --cover-deep:#260A14; --cover-2:#0A0A0A; --cover-ink:#F5EDB8; --cover-ink-2:#E2D7A2;
     --cover-rule:rgba(245,237,184,.16); --cover-mark:#EED96A;
@@ -81,7 +81,7 @@
   --ink:#F0EBEB; --ink-2:#C2B9BA; --ink-3:#9E9496;
   --rule:#332D30; --rule-2:#241F22;
   --accent:#EAD46A; --accent-strong:#F6E8A2; --accent-soft:#3A1A22;
-  --go:#86D0A8; --go-soft:#13291E; --hold:#F0AE6E; --hold-soft:#35240F;
+  --go:#86D0A8; --go-soft:#13291E; --hold:#F0AE6E; --hold-soft:#35240F; --data:#93BDD8; --data-soft:#14232D;
   --bar-muted:#574F52;
   --cover:#3D1222; --cover-deep:#260A14; --cover-2:#0A0A0A; --cover-ink:#F5EDB8; --cover-ink-2:#E2D7A2;
   --cover-rule:rgba(245,237,184,.16); --cover-mark:#EED96A;
@@ -234,6 +234,7 @@ section.block{padding-block:clamp(2.5rem,calc(2.99182 * var(--vw,1vw)),3.75rem) 
 .go{--tone:var(--go);--tone-soft:var(--go-soft)}
 .hold{--tone:var(--hold);--tone-soft:var(--hold-soft)}
 .find{--tone:var(--accent);--tone-soft:var(--accent-soft)}
+.data{--tone:var(--data);--tone-soft:var(--data-soft)}
 .verdict{display:inline-flex;align-items:center;gap:0.365rem;justify-self:start;align-self:flex-start;font-weight:700;font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;line-height:1.2;padding:0.312rem 0.625rem;border-radius:52.031rem;color:var(--tone);background:var(--tone-soft);border:1px solid color-mix(in srgb, var(--tone) 45%, transparent)}
 .verdict::before{content:"";width:0.365rem;height:0.365rem;border-radius:50%;background:currentColor}
 
@@ -384,6 +385,25 @@ details.prov summary svg{width:.95rem;height:.95rem}
   .contact a[href^="mailto:"]{font-size:min(1rem,calc(2.14417 * var(--vw,1vw)))}
   figure.chart{container-type:inline-size}
 }
+/* Workflow diagram (crude oil case): steps stack on narrow charts and run in one row once the chart is wide. */
+.head-links{display:flex;flex-wrap:wrap;gap:0.521rem;justify-self:start}
+@media (min-width:640px){.cards .card.wide{grid-column:1/-1}}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:1.05rem}
+.step{position:relative;display:grid;align-content:start;gap:0.208rem;padding:0.729rem 0.833rem 0.833rem;background:var(--panel);border:1px solid var(--rule);border-top:.3rem solid var(--tone);border-radius:var(--r)}
+.step.ai{background:var(--tone-soft)}
+.step .sn{position:absolute;top:0.521rem;right:0.729rem;font-family:var(--f-figure);font-weight:800;font-size:1.35rem;line-height:1;color:color-mix(in srgb, var(--tone) 55%, transparent)}
+.step .who{font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--tone);padding-right:1.6rem}
+.step b{font-family:var(--f-figure);font-weight:800;font-size:1.02rem;line-height:1.2;color:var(--ink)}
+.step .sd{font-size:.84rem;line-height:1.42;color:var(--ink-2)}
+.step:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-.78rem;width:.5rem;height:.5rem;border-right:2px solid var(--ink-3);border-bottom:2px solid var(--ink-3);transform:translateX(-50%) rotate(45deg)}
+@container (min-width:40rem){
+  .steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:1.05rem}
+  .step:not(:last-child)::after{left:auto;right:-.74rem;bottom:auto;top:50%;transform:translateY(-50%) rotate(-45deg)}
+}
+@media screen{
+  .step .who{font-size:.74rem}
+  .step .sd{font-size:.9rem}
+}
 /* Left project menu (wide screens) and the content inset */
 .projects{display:none}
 @media (min-width:768px){main.wrap{padding-left:calc(1.46rem + 1cm);padding-right:calc(1.46rem + 1cm)}}
@@ -512,6 +532,12 @@ details.prov summary svg{width:.95rem;height:.95rem}
   #method .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
   .item{padding:10px 14px}
   #method{break-before:page}
+  .head-links{flex-direction:column;align-items:flex-end;gap:4px}
+  .steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+  .step{padding:6px 7px 7px}
+  .step .sn{top:5px;right:6px;font-size:1.2rem}
+  .step .sd{font-size:.86rem}
+  .step:not(:last-child)::after{left:auto;right:-9px;bottom:auto;top:50%;transform:translateY(-50%) rotate(-45deg);width:6px;height:6px}
   .site-foot{margin:24px 0 0;color:var(--ink);border-top:2px solid var(--ink)}
   .foot-name{font-size:2.2rem}
   .site-foot .wrap{padding-block:14px 0}
@@ -539,6 +565,7 @@ details.prov summary svg{width:.95rem;height:.95rem}
       <a class="case-link" href="#teamsystem">Credit</a>
       <a class="case-link" href="#beatrice">Value</a>
       <a class="case-link" href="#dependence">Portfolio</a>
+      <a class="case-link" href="#crude-oil">Data &amp; AI</a>
       <a href="#method">Method</a>
       <a href="#disclosure">Disclosure</a>
     </nav>
@@ -575,7 +602,7 @@ details.prov summary svg{width:.95rem;height:.95rem}
   <div class="hero-grid">
     <div class="hero-main">
       <h1 class="hero-name"><span class="sr-only">Liang-Yu Lai</span><svg viewBox="-2.8 0 629.6 80.3" aria-hidden="true" focusable="false"><text x="-4.1" y="76.53" textLength="443.37" lengthAdjust="spacingAndGlyphs">LIANGYU</text><text x="471.02" y="76.53" textLength="158.09" lengthAdjust="spacingAndGlyphs">LAI</text></svg></h1>
-      <p class="lede">Four cases that show how I underwrite: a NAV facility against a portfolio of fund interests, a sponsor-backed credit, a stake priced against NAV, and research on how portfolio dependence is measured. Each sets out the question, the call and the numbers behind it.</p>
+      <p class="lede">Four cases that show how I underwrite: a NAV facility against a portfolio of fund interests, a sponsor-backed credit, a stake priced against NAV, and research on how portfolio dependence is measured. A fifth project builds a weekly oil market brief that an AI drafts and a script checks, figure by figure, against its sources. Each sets out the question, the result and the numbers behind it.</p>
       <p class="print-only print-note">Live version, with a one-page summary for each case: xchl88.github.io</p>
     </div>
     <dl class="contact">
@@ -589,7 +616,7 @@ details.prov summary svg{width:.95rem;height:.95rem}
   <aside class="notice" aria-label="Read this first">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
     <div class="label">Read this first</div>
-    <p>The HgCapital Trust, TeamSystem and Beatrice cases are independent analyses of public information, written as shadow committee memos. TeamSystem and Beatrice were written after the real decisions had been made; HgCapital Trust has not sought the facility analysed. I did not work on any of these transactions, and no company, sponsor, fund or adviser reviewed this work. The dependence case is my UCL MSc dissertation, built on licensed market data.</p>
+    <p>The HgCapital Trust, TeamSystem and Beatrice cases are independent analyses of public information, written as shadow committee memos. TeamSystem and Beatrice were written after the real decisions had been made; HgCapital Trust has not sought the facility analysed. I did not work on any of these transactions, and no company, sponsor, fund or adviser reviewed this work. The dependence case is my UCL MSc dissertation, built on licensed market data. The crude oil reports were built after their dates under a strict as-of rule, using only data and news public at each date; none was published in real time.</p>
   </aside>
   </div></div></div>
 </header>
@@ -603,6 +630,7 @@ details.prov summary svg{width:.95rem;height:.95rem}
     <li><a href="#teamsystem"><span class="pn" aria-hidden="true">02</span><span class="pt"><span class="pl">Credit</span>TeamSystem €700m senior secured notes</span></a></li>
     <li><a href="#beatrice"><span class="pn" aria-hidden="true">03</span><span class="pt"><span class="pl">Value</span>Beatrice 17.5% stake at £155m</span></a></li>
     <li><a href="#dependence"><span class="pn" aria-hidden="true">04</span><span class="pt"><span class="pl">Portfolio</span>Equity market dependence at two horizons</span></a></li>
+    <li><a href="#crude-oil"><span class="pn" aria-hidden="true">05</span><span class="pt"><span class="pl">Data &amp; AI</span>Crude oil data and AI reporting workflow</span></a></li>
   </ol>
   <div class="proj-more"><a href="#cases">Overview</a><a href="#method">Method</a><a href="#disclosure">Disclosure</a></div>
 </nav>
@@ -611,7 +639,7 @@ details.prov summary svg{width:.95rem;height:.95rem}
 <section class="block" id="cases" aria-labelledby="q-head">
   <div class="block-head">
     <h2 id="q-head">What the cases test</h2>
-    <p>Lending against a private equity portfolio raises three questions: what ranks ahead of the equity, whether a reported NAV is a price a buyer will pay, and how diversified the portfolio really is. The NAV facility case works through all three on one facility; each of the other cases takes one, on a real asset or market.</p>
+    <p>Lending against a private equity portfolio raises three questions: what ranks ahead of the equity, whether a reported NAV is a price a buyer will pay, and how diversified the portfolio really is. The NAV facility case works through all three on one facility; each of the next three takes one, on a real asset or market. The fifth project is about the reporting behind the analysis: a weekly market brief drafted by AI and checked against its sources before review.</p>
   </div>
   <div class="cards">
     <div class="card go">
@@ -641,6 +669,13 @@ details.prov summary svg{width:.95rem;height:.95rem}
       <h3><a href="#dependence">Equity market dependence at two horizons<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></h3>
       <span class="tag">Academic research</span>
       <div class="kfig"><span class="verdict">Horizon matters</span><b>+0.17</b><span class="cap">Weekly minus daily correlation, cross-time-zone pairs (95% CI +0.14 to +0.20)</span></div>
+    </div>
+    <div class="card data wide">
+      <div class="card-top"><span class="label">Data &amp; AI</span><span class="idx" aria-hidden="true">05</span></div>
+      <p class="q">Can an AI draft a weekly market brief whose numbers can be trusted?</p>
+      <h3><a href="#crude-oil">Crude oil data and AI reporting workflow<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></h3>
+      <span class="tag">Independent project</span>
+      <div class="kfig"><span class="verdict">Every figure checked</span><b>573</b><span class="cap">Figures in four AI drafts checked against their source by script; 553 matched on the first pass</span></div>
     </div>
   </div>
 </section>
@@ -933,6 +968,77 @@ details.prov summary svg{width:.95rem;height:.95rem}
   </details>
 </article>
 
+<!-- ============================ Crude oil data and AI reporting workflow ============================ -->
+<article class="case data" id="crude-oil" aria-labelledby="oil-title">
+  <div class="case-head">
+    <div>
+      <div class="kicker"><span class="no" aria-hidden="true">05</span><span class="label">Data &amp; AI</span></div>
+      <h2 id="oil-title">Crude oil data and AI reporting workflow</h2>
+      <div class="chips"><span class="chip pub">Independent project</span><span class="chip">Python · Claude API · Data Studio</span><span class="chip">Reports 30 September – 21 October 2026</span></div>
+    </div>
+    <div class="head-links">
+      <a class="pdf-btn" href="pdf/LiangYuLai_Crude_Oil_Workflow_Summary.pdf" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>One-page summary · PDF</a>
+      <a class="pdf-btn" href="https://datastudio.google.com/reporting/edae83bb-c2f7-4b39-b0dd-2abd2fe13a3d" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>Dashboard</a>
+      <a class="pdf-btn" href="https://github.com/xchl88/crude-oil-fundamental-monitor" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>Code on GitHub</a>
+    </div>
+  </div>
+
+  <dl class="decision">
+    <div><dt class="label">Question</dt><dd class="question">Can an AI draft a weekly oil market brief with numbers an analyst can rely on, and what does a person still need to check?</dd></div>
+    <div><dt class="label">Result</dt><dd><span class="verdict">Every figure checked</span><p class="call-text">A Python pipeline builds each report from data public by its date. Claude drafts the English brief and Chinese summary with every number tagged to a fact or a source, and a script checks each tagged number before review. On the first live run the script matched 553 of 573 figures and flagged the one wrong value; review still corrected seven claims whose numbers were right.</p></dd></div>
+  </dl>
+
+  <dl class="figs">
+    <div class="fig"><dt>573</dt><dd>Figures in four AI drafts checked by script against their fact or source; 553 matched on the first pass</dd></div>
+    <div class="fig"><dt>5 of 5</dt><dd>Error types seeded in testing and caught: wrong values, wrong signs, wrong unit conversions, unknown source tags, untagged numbers</dd></div>
+    <div class="fig"><dt>7</dt><dd>Claims corrected in review where every number was right but the sentence was not</dd></div>
+    <div class="fig"><dt>20</dt><dd>Price, inventory and refinery series checked for freshness, completeness and agreement with EIA's own summary</dd></div>
+  </dl>
+
+  <div class="case-body">
+    <dl class="aside">
+      <div><dt class="label">Context</dt><dd>Four weekly reports, one per EIA Weekly Petroleum Status Report, each dated to the NYMEX settlement on its release day. Each covers Brent and WTI prices, spreads and curves, US inventories and refining, and the week's supply events.</dd></div>
+      <div><dt class="label">Timing</dt><dd>No report was published in real time. Each was built later, using only data and news public by its date. 30 September and 7 October were written by hand and are the benchmark for AI drafts of the same weeks; 15 and 21 October were drafted by Claude, then checked and edited.</dd></div>
+    </dl>
+    <div class="main-col">
+      <figure class="chart flow" aria-labelledby="oil-chart-t">
+        <div class="chart-title" id="oil-chart-t">The weekly routine: from source data to a reviewed brief</div>
+        <ol class="steps">
+          <li class="step"><span class="sn" aria-hidden="true">1</span><span class="who">Data</span><b>Sources</b><span class="sd">EIA weekly and spot data through its API, NYMEX futures settlements, and a dated event log</span></li>
+          <li class="step"><span class="sn" aria-hidden="true">2</span><span class="who">Python</span><b>Pipeline</b><span class="sd">As-of build of 20 series, an Excel dashboard with 8 charts and a fact sheet of about 100 figures</span></li>
+          <li class="step ai"><span class="sn" aria-hidden="true">3</span><span class="who">Claude API</span><b>Draft</b><span class="sd">Sorts the week's events, then drafts the English brief and Chinese summary, every number tagged</span></li>
+          <li class="step"><span class="sn" aria-hidden="true">4</span><span class="who">Python</span><b>Rule-based check</b><span class="sd">Each tagged number against its fact or source, sign and unit conversion included; untagged numbers listed</span></li>
+          <li class="step human"><span class="sn" aria-hidden="true">5</span><span class="who">Reviewer</span><b>Human review</b><span class="sd">Flags and untagged numbers checked, claims edited, and a verification log closes each brief</span></li>
+        </ol>
+        <div class="atpricing"><span class="label">First live run, four drafts</span><span class="ap-vals">573 figures checked · 553 matched first time · 1 wrong value · $2.21 in API costs</span></div>
+        <figcaption>Run after each EIA release. The script checks numbers only; direction words and reasoning are left to the review. Logs of every check and correction are in the repository.</figcaption>
+      </figure>
+
+      <div class="drivers">
+        <h3>What the checks caught</h3>
+        <ul>
+          <li>The script matched 553 of 573 tagged figures on the first pass. One of the 20 flags was a real error, a rounding slip (US crude exports "near 4.6 mb/d" against an average of 4.67); the rest were formatting cases or numbers written as words, confirmed by hand.</li>
+          <li>Review corrected seven sentences the script cannot judge: a draw "8.6 mb larger than expected" that was 8.3 mb larger, a diesel crack "fall" measured from a one-day storm spike, and a cause credited to EIA that came from the project's own event log.</li>
+          <li>The data-quality checks found a pipeline bug that had stopped requesting next-year December contracts, which dropped the Dec/Dec spreads from two reports. It was fixed and both reports' data were rebuilt.</li>
+        </ul>
+      </div>
+
+      <div class="why">
+        <h3>Why it matters for investment teams</h3>
+        <p>An LLM can draft the routine part of a market brief for under $1 a report. The risk is a confident sentence with a wrong number, or a right number in a wrong claim. Tagging every figure to its source makes the first kind checkable by a script, and leaves the reviewer's time for the second: the comparison, the direction and the reasoning.</p>
+      </div>
+    </div>
+  </div>
+
+  <details class="prov">
+    <summary><span>Sources and work product<span class="hint">Public repository, dashboard</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="prov-body">
+      <div><h3>Sources</h3><p>EIA Weekly Petroleum Status Report, spot prices and Short-Term Energy Outlook; NYMEX futures settlements via Yahoo Finance, with the front-month Brent settlement cross-checked against a second source each week; OPEC and IEA monthly reports and dated news for the event log, each row with its publication date.</p></div>
+      <div><h3>Work product</h3><p><a href="https://github.com/xchl88/crude-oil-fundamental-monitor" target="_blank" rel="noopener">Public repository</a>: Python pipeline, and for each report an Excel dashboard, an English brief and a Chinese summary (Markdown and PDF), plus validation and review logs. Sample: the <a href="https://github.com/xchl88/crude-oil-fundamental-monitor/blob/main/reports/2026-10-21/brief_EN.md" target="_blank" rel="noopener">21 October brief</a> and its <a href="https://github.com/xchl88/crude-oil-fundamental-monitor/blob/main/reports/2026-10-21/summary_CN.md" target="_blank" rel="noopener">Chinese summary</a>. <a href="https://datastudio.google.com/reporting/edae83bb-c2f7-4b39-b0dd-2abd2fe13a3d" target="_blank" rel="noopener">Data-quality dashboard</a> in Google Data Studio for the 21 October report.</p></div>
+    </div>
+  </details>
+</article>
+
 <!-- ============================ Method ============================ -->
 <section class="block" id="method" aria-labelledby="m-head">
   <div class="block-head"><h2 id="m-head">How the work is built</h2></div>
@@ -954,6 +1060,7 @@ details.prov summary svg{width:.95rem;height:.95rem}
     <div class="item"><p><b>Shadow format.</b> "Approvable", "Approve" and "Do not match" are my analytical conclusions, written in committee-memo form. The real decisions had already been made: the TeamSystem notes priced on 23 June 2026, and Equitix exercised its pre-emption right (TRIG RNS, 15 June 2026). HgCapital Trust has a £450m bank RCF and has not sought the NAV facility analysed here.</p></div>
     <div class="item"><p><b>Not advice.</b> Nothing here is investment advice or an offer of any security.</p></div>
     <div class="item"><p><b>Fixed dates.</b> Figures are as of the dates shown and are not updated for later market moves.</p></div>
+    <div class="item"><p><b>AI drafting.</b> The 15 and 21 October oil briefs were drafted with the Claude API, then checked and edited; the corrections are listed at the end of each brief. The 30 September and 7 October briefs were written by hand.</p></div>
   </div>
 </section>
 
