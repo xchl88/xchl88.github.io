@@ -19,295 +19,657 @@
 <meta name="twitter:title" content="Liang-Yu Lai Casebook">
 <meta name="twitter:image" content="https://xchl88.github.io/og.png">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230D5C66'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='15' fill='white'%3ELL%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#33373B" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#26292C" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237B1E34'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='14' fill='white'%3ELL%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@87.5,500;87.5,600;87.5,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,600&display=swap">
 <style>
-/* Layout: a committee-paper casebook. Masthead with contact, a read-first notice, a question-to-case index,
-   then each case as its own paper (meta rail left, evidence right), method and disclosure last. */
+/* Layout: a casebook read in three passes.
+   1. Hero: who, what, how to reach me, and the read-first notice.
+   2. Case cards: each case's question, call and headline number, linked to the case.
+   3. Case papers: decision panel, key figures, then context beside the evidence; sources fold away.
+   Method and disclosure close the page. A sticky bar keeps every section one tap away. */
 :root{
-  --paper:#F2F5F6; --sheet:#FFFFFF; --ink:#12202A; --ink-2:#4A5963; --ink-3:#6D7C86;
-  --rule:#D4DCE0; --rule-2:#E6EBED;
-  --accent:#0D5C66; --accent-soft:#E0EDEE;
-  --go:#2C6838; --go-soft:#E2EFE4; --hold:#8F500C; --hold-soft:#F5EADB;
-  --bar-muted:#A6B4BB;
-  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
-  --f-body:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  /* Oxford grey page. White case sheets carry the dark ink tokens below; text set straight on the page uses --page-*.
+     The cover and footer are wine shapes with fluid edges. Display type: Inter Tight extra-bold (name, titles);
+     key figures: Inter bold, tabular, untracked; questions: Source Serif 4. */
+  --page:#3D4145; --page-ink:#F4F2F0; --page-ink-2:#D3D0CE; --page-ink-3:#BDB9B7; --page-rule:rgba(244,242,240,.18);
+  --topbar-bg:rgba(51,55,59,.9);
+  --paper:#FFFFFF; --sheet:#FFFFFF; --panel:#FAFAFA;
+  --ink:#1C1517; --ink-2:#4A4245; --ink-3:#6A6265;
+  --rule:#DAD9DC; --rule-2:#EEEDEF;
+  --accent:#7B1E34; --accent-strong:#5E1426; --accent-soft:#FBF6DC;
+  --go:#2D6A4F; --go-soft:#E3F0E8; --hold:#9A5207; --hold-soft:#F8ECDD;
+  --bar-muted:#B9B6B8;
+  --cover:#4A1527; --cover-deep:#2E0C17; --cover-2:#0A0A0A; --cover-ink:#F5EDB8; --cover-ink-2:#E2D7A2;
+  --cover-rule:rgba(245,237,184,.22); --cover-mark:#EED96A;
+  --shadow-sm:0 1px 2px rgba(28,21,23,.05);
+  --shadow:0 1px 2px rgba(28,21,23,.06),0 12px 28px -14px rgba(59,18,32,.25);
+  --f-display:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --f-figure:"Inter Tight","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --f-body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --f-num:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --fig:clamp(2.2rem,calc(2.7702 * var(--vw,1vw)),5.4rem);
+  --r:.52rem; --r-lg:.83rem;
+  --tb:clamp(14.6px,calc(1.66212 * var(--vw,1vw)),39.9px);
+  --bar-h:calc(var(--tb) * 2.2);
+  --side:calc(18 * var(--vw,1vw));
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --paper:#0C1317; --sheet:#121C21; --ink:#E3EAED; --ink-2:#A3B1B9; --ink-3:#7F8E97;
-    --rule:#283840; --rule-2:#1C292F;
-    --accent:#63B7C0; --accent-soft:#15313A;
-    --go:#88C996; --go-soft:#183022; --hold:#E3A65A; --hold-soft:#372815;
-    --bar-muted:#51636C;
+    --page:#2E3236; --topbar-bg:rgba(38,41,44,.92);
+    --paper:#0C0A0B; --sheet:#1A1719; --panel:#161315;
+    --ink:#F0EBEB; --ink-2:#C2B9BA; --ink-3:#9E9496;
+    --rule:#332D30; --rule-2:#241F22;
+    --accent:#EAD46A; --accent-strong:#F6E8A2; --accent-soft:#3A1A22;
+    --go:#86D0A8; --go-soft:#13291E; --hold:#F0AE6E; --hold-soft:#35240F;
+    --bar-muted:#574F52;
+    --cover:#3D1222; --cover-deep:#260A14; --cover-2:#0A0A0A; --cover-ink:#F5EDB8; --cover-ink-2:#E2D7A2;
+    --cover-rule:rgba(245,237,184,.16); --cover-mark:#EED96A;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.35);
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 28px -14px rgba(0,0,0,.75);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --paper:#0C1317; --sheet:#121C21; --ink:#E3EAED; --ink-2:#A3B1B9; --ink-3:#7F8E97;
-  --rule:#283840; --rule-2:#1C292F;
-  --accent:#63B7C0; --accent-soft:#15313A;
-  --go:#88C996; --go-soft:#183022; --hold:#E3A65A; --hold-soft:#372815;
-  --bar-muted:#51636C;
+  --page:#2E3236; --topbar-bg:rgba(38,41,44,.92);
+  --paper:#0C0A0B; --sheet:#1A1719; --panel:#161315;
+  --ink:#F0EBEB; --ink-2:#C2B9BA; --ink-3:#9E9496;
+  --rule:#332D30; --rule-2:#241F22;
+  --accent:#EAD46A; --accent-strong:#F6E8A2; --accent-soft:#3A1A22;
+  --go:#86D0A8; --go-soft:#13291E; --hold:#F0AE6E; --hold-soft:#35240F;
+  --bar-muted:#574F52;
+  --cover:#3D1222; --cover-deep:#260A14; --cover-2:#0A0A0A; --cover-ink:#F5EDB8; --cover-ink-2:#E2D7A2;
+  --cover-rule:rgba(245,237,184,.16); --cover-mark:#EED96A;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 28px -14px rgba(0,0,0,.75);
   color-scheme:dark;
 }
 
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0}
-body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1060px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--bar-h) + 16px)}
+html{font-size:max(97.2%,calc(1.3851 * var(--vw,1vw)))}
+body{margin:0;background:var(--page);color:var(--page-ink);font-family:var(--f-body);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+:root{--wpad:16px;--cip:clamp(0.729rem,calc(1.77289 * var(--vw,1vw)),3.75rem);--ciw:calc(calc(100 * var(--vw,1vw)) - 2 * var(--wpad) - 2 * var(--cip))}
+@media (min-width:700px){:root{--wpad:1.46rem}}
+.wrap{max-width:none;margin:0 auto;padding-left:max(var(--wpad), env(safe-area-inset-left, 0px));padding-right:max(var(--wpad), env(safe-area-inset-right, 0px))}
 a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:0.208rem}
+.topbar a:focus-visible,.cover a:focus-visible,.site-foot a:focus-visible{outline-color:var(--cover-mark)}
 p{margin:0}
-h1,h2,h3{font-family:var(--f-display);font-stretch:87.5%;text-wrap:balance;margin:0;letter-spacing:-0.005em}
-.label{font-family:var(--f-mono);font-size:.72rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+h1,h2,h3{margin:0;text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+svg{flex:none}
+.label{font-size:.72rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);line-height:1.4}
 .num{font-variant-numeric:tabular-nums}
+.skip{position:absolute;left:12px;top:0;transform:translateY(-130%);z-index:50;background:var(--cover-mark);color:var(--cover);padding:10px 14px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip:focus{transform:none;top:12px}
 
-/* Masthead */
-.masthead{padding-block:clamp(36px,6vw,64px) 28px}
-.mast-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
-@media (min-width:860px){.mast-grid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:56px;align-items:end}}
-.masthead h1{font-size:clamp(2.5rem,6vw,3.9rem);font-weight:700;line-height:1;margin-top:14px}
-.lede{font-size:1.12rem;color:var(--ink-2);max-width:40rem;margin-top:16px}
-.contact{display:grid;gap:0;border-top:2px solid var(--ink)}
-.contact > div{display:grid;grid-template-columns:6.2rem minmax(0,1fr);gap:12px;padding-block:9px;border-bottom:1px solid var(--rule);align-items:baseline}
+/* Top bar */
+.topbar{position:sticky;top:0;z-index:20;background:var(--topbar-bg);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--page-rule)}
+.topbar .wrap{display:flex;align-items:center;gap:16px;height:var(--bar-h)}
+.brand{display:flex;align-items:center;gap:.55em;color:var(--cover-ink);text-decoration:none;font-family:var(--f-figure);font-weight:700;font-size:calc(var(--tb) * 1.08);letter-spacing:-.01em;white-space:nowrap;flex:none;min-height:44px}
+.brand .mono{width:1.7em;height:1.7em;border-radius:.3em;background:var(--cover-mark);color:var(--cover);display:grid;place-items:center;font-family:var(--f-figure);font-weight:800;font-size:.8em;letter-spacing:-.02em}
+.toplinks{display:flex;align-items:center;gap:0;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.toplinks::-webkit-scrollbar{display:none}
+.toplinks a{position:relative;display:inline-flex;align-items:center;min-height:max(44px,2.3em);padding:0 .65em;font-size:var(--tb);font-weight:500;color:var(--cover-ink-2);text-decoration:none;white-space:nowrap;transition:color .2s ease}
+.toplinks a::after{content:"";position:absolute;left:.65em;right:.65em;bottom:.35em;height:max(2px,.1em);border-radius:1px;background:var(--cover-mark);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.toplinks a:hover{color:var(--cover-ink)}
+.toplinks a[aria-current]{color:var(--cover-ink)}
+.toplinks a[aria-current]::after{transform:scaleX(1)}
+.top-cta{display:inline-flex;align-items:center;gap:.45em;flex:none;min-height:max(40px,2.1em);padding:0 .9em;border-radius:999px;border:max(1px,.07em) solid var(--cover-mark);color:var(--cover-ink);font-size:var(--tb);font-weight:600;text-decoration:none;transition:background-color .2s ease,color .2s ease}
+.top-cta:hover{background:var(--cover-mark);color:var(--cover)}
+.top-cta svg{width:1em;height:1em}
+@media (max-width:899px){.brand .name{display:none}}
+@media (max-width:1199px){
+  .toplinks{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:24px}
+}
+@media (max-width:560px){.top-cta span{display:none}.top-cta{padding:0 12px}}
+
+/* Hero */
+.cover,.site-foot{position:relative;isolation:isolate;color:var(--cover-ink)}
+.cover{--drip:calc(8.3106 * var(--vw,1vw));margin-top:clamp(2px,calc(0.1539 * var(--vw,1vw)),6px);padding-block:clamp(3.6rem,calc(4.9248 * var(--vw,1vw)),10rem) calc(var(--drip) + clamp(3.2rem,calc(3.6936 * var(--vw,1vw)),9rem))}
+.cover .blob-wrap{bottom:var(--drip)}
+.drip-wrap{position:absolute;left:clamp(2px,calc(0.13547 * var(--vw,1vw)),6px);right:clamp(2px,calc(0.13547 * var(--vw,1vw)),6px);bottom:0;height:calc(var(--drip) * 1.032);z-index:-2;pointer-events:none}
+.drip-wrap .blob{height:100%}
+.blob-wrap{position:absolute;inset:0 clamp(2px,calc(0.13547 * var(--vw,1vw)),6px);z-index:-1;pointer-events:none}
+.blob{display:block;width:100%;height:100%;overflow:visible}
+.blob .b-main{fill:var(--cover)}
+.blob .b-soft{fill:var(--cover-2)}
+.cover .blob-wrap .b-main{fill:url(#gBody)}
+.drips .b-main{fill:url(#gDrip)}
+.drips .b-soft{fill:url(#gDripSoft)}
+.site-foot .b-main{fill:url(#gFootBody)}
+.site-foot .b-soft{fill:url(#gFootSoft)}
+/* Soft edges: body and drips sit in one layer and are blurred together, so the wine fades into the grey
+   along the whole outline with no seam where they meet. The footer shape gets the same edge. No halo. */
+.fluid{position:absolute;inset:0;z-index:-1;pointer-events:none;filter:blur(clamp(3px,calc(0.38 * var(--vw,1vw)),12px))}
+.site-foot .blob-wrap{filter:blur(clamp(3px,calc(0.38 * var(--vw,1vw)),12px))}
+.cover-inner,.foot{padding-inline:var(--cip)}
+.cover-inner{font-size:max(15.55px,.9rem)}
+.cover .label{color:var(--cover-ink-2)}
+/* The name is SVG text: each word is pinned to its own measured advance (textLength), so it fills its column
+   exactly in every browser. Ink runs edge to edge of the viewBox, stroke included. */
+.hero-name{display:block;margin:0 0 1em;font-size:1em;line-height:0}
+.hero-name svg{display:block;width:100%;height:auto;overflow:visible}
+.hero-name text{font-family:var(--f-figure);font-weight:800;font-size:100px;letter-spacing:1px;fill:var(--cover);stroke:var(--cover-ink);stroke-width:5.6px;paint-order:stroke fill}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.hy{display:none}
+.foot-name{width:min-content;color:var(--cover);-webkit-text-stroke:.06em var(--cover-ink);paint-order:stroke fill}
+@supports not (-webkit-text-stroke:1px){.foot-name{color:var(--cover-ink)}}
+.hero-grid,.cover .notice{font-size:max(15.55px,min(.9rem,calc(var(--ciw) * .0099727)))}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1.6em}
+@media (min-width:960px){
+  .hero-grid,.cover .notice{font-size:clamp(12.96px,calc(var(--ciw) * .0099727),.9rem)}
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3.2em}
+}
+/* Two columns: name + intro on the left, contact on the right, both the same height. The contact rule sits
+   on the name's top edge; its last rule sits on the intro's last baseline; rows share the height evenly. */
+@media (min-width:960px), print{
+  .hero-grid{align-items:stretch}
+  .hero-main{display:flex;flex-direction:column}
+  .lede{margin-bottom:-.41em}
+  .cover .cover-inner .contact{display:flex;flex-direction:column}
+  .cover .cover-inner .contact > div{flex:1 1 auto;align-content:center}
+}
+.lede{font-size:1.12em;line-height:1.55;color:var(--cover-ink-2)}
+.contact{margin:0;border-top:2px solid var(--cover-mark);display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:1.042rem}
+.contact > div{grid-column:1/-1;display:grid;grid-template-columns:6.5rem minmax(0,1fr);grid-template-columns:subgrid;column-gap:1.042rem;padding-block:0.625rem;border-bottom:1px solid var(--cover-rule);align-items:baseline}
 .contact dt{margin:0}
-.contact dd{margin:0;min-width:0;overflow-wrap:anywhere;font-size:.95rem}
-.email-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
-#email-text{user-select:all}
+.contact dd{margin:0;min-width:0;overflow-wrap:anywhere;font-size:.94rem;color:var(--cover-ink)}
+.contact a{color:var(--cover-ink);text-decoration-color:var(--cover-mark)}
+.contact a[href^="mailto:"]{white-space:nowrap}
+@media (max-width:519px){
+  .contact{grid-template-columns:minmax(0,1fr)}
+  .contact > div{grid-template-columns:minmax(0,1fr);row-gap:0.104rem;padding-block:0.521rem}
+}
+.notice{margin-top:clamp(1.667rem,calc(2.7702 * var(--vw,1vw)),2.917rem);display:grid;grid-template-columns:auto minmax(0,1fr);gap:0.521rem 0.729rem;padding:0.938rem 1.146rem;background:rgba(0,0,0,.24);border:1px solid color-mix(in srgb, var(--cover-mark) 45%, transparent);border-radius:var(--r)}
+.notice svg{grid-row:span 2;color:var(--cover-mark);margin-top:0.156rem}
+.cover .notice .label{justify-self:start;background:var(--cover-mark);color:var(--cover);font-size:.74rem;font-weight:700;letter-spacing:.09em;padding:0.156rem 0.521rem;border-radius:52.031rem}
+.notice p{font-size:.94rem;color:var(--cover-ink)}
 
-nav.index-links{display:flex;flex-wrap:wrap;gap:6px 22px;padding-block:14px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-nav.index-links a{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink-2)}
-nav.index-links a:hover{color:var(--accent)}
-
-/* Notice */
-.notice{margin-top:28px;background:var(--accent-soft);border:1px solid var(--accent);border-radius:3px;padding:18px 22px;display:grid;gap:6px}
-.notice .label{color:var(--accent)}
-.notice p{max-width:70ch}
+/* Text set straight on the black page re-scopes the ink tokens; sheets keep the dark-on-white ones. */
+.block-head,#disclosure .item{--ink:var(--page-ink);--ink-2:var(--page-ink-2);--ink-3:var(--page-ink-3);--rule:var(--page-rule)}
+.case,.card,.item{color:var(--ink)}
 
 /* Section shells */
-section.block{padding-block:44px 8px}
-.block-head{display:grid;gap:8px;margin-bottom:20px}
-.block-head h2{font-size:clamp(1.5rem,3vw,1.95rem);font-weight:600}
-.block-head p{color:var(--ink-2);max-width:62ch}
+section.block{padding-block:clamp(2.5rem,calc(3.32424 * var(--vw,1vw)),3.75rem) 0}
+.block-head{display:grid;gap:0.729rem;margin-bottom:clamp(1.25rem,calc(1.66212 * var(--vw,1vw)),2.083rem)}
+.block-head h2{font-family:var(--f-figure);font-weight:800;font-size:clamp(2.2rem,calc(2.54856 * var(--vw,1vw)),4.6rem);line-height:1.02;letter-spacing:-.01em;color:var(--ink)}
+.block-head p{color:var(--ink-2);max-width:80ch}
 
-/* Question index */
-.qrows{border-top:2px solid var(--ink)}
-.qrow{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 24px;padding-block:14px;border-bottom:1px solid var(--rule)}
-@media (min-width:760px){.qrow{grid-template-columns:7.5rem minmax(0,1fr) minmax(0,16rem);align-items:baseline}}
-.qrow .q{font-size:1.02rem}
-.qrow .to{font-size:.95rem}
-.qrow .to a{text-decoration:none;font-weight:500}
-.qrow .to a:hover{text-decoration:underline}
+/* Case cards */
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:0.833rem}
+@media (min-width:640px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{position:relative;display:flex;flex-direction:column;gap:0.625rem;background:var(--sheet);border:.16rem solid color-mix(in srgb, var(--tone) 60%, transparent);border-top:.48rem solid var(--tone);border-radius:var(--r);padding:0.938rem 1.042rem 1.042rem;transition:transform .2s ease,box-shadow .2s ease}
+@media (hover:hover){.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}}
+.card:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:0.417rem}
+.card .idx{font-family:var(--f-display);font-size:.95rem;font-weight:600;color:var(--ink-3)}
+.card .q{font-family:var(--f-display);font-size:1.18rem;font-weight:600;line-height:1.3;color:var(--ink)}
+.card h3{font-size:.9rem;font-weight:600;line-height:1.35}
+.card h3 a{color:var(--accent);text-decoration:none;display:inline-flex;gap:0.312rem;align-items:baseline}
+.card h3 a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.card h3 a:focus-visible{outline:none}
+.card h3 svg{position:relative;top:0.104rem;transition:transform .2s ease}
+@media (hover:hover){.card:hover h3 svg{transform:translateX(3px)}}
+.card .tag{font-size:.72rem;font-weight:500;color:var(--ink-3)}
+.card .kfig{margin-top:auto;padding-top:0.729rem;border-top:1px solid var(--rule-2);display:grid;gap:0.417rem}
+.card{container-type:inline-size}
+.card .kfig b,.fig dt{display:block;font-family:var(--f-num);font-weight:700;line-height:1;letter-spacing:0;word-spacing:.08em;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap;color:var(--ink)}
+.card .kfig b{font-size:min(var(--fig),21cqi)}
+.card .kfig .cap{display:block;font-size:.82rem;color:var(--ink-2);line-height:1.4}
+@media (max-width:639px){
+  .card{padding:0.833rem 0.833rem 0.938rem;gap:0.521rem}
+  .card .q{font-size:1.06rem}
+  .card .kfig{padding-top:0.625rem}
+}
+
+/* Tones */
+.go{--tone:var(--go);--tone-soft:var(--go-soft)}
+.hold{--tone:var(--hold);--tone-soft:var(--hold-soft)}
+.find{--tone:var(--accent);--tone-soft:var(--accent-soft)}
+.verdict{display:inline-flex;align-items:center;gap:0.365rem;justify-self:start;align-self:flex-start;font-weight:700;font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;line-height:1.2;padding:0.312rem 0.625rem;border-radius:52.031rem;color:var(--tone);background:var(--tone-soft);border:1px solid color-mix(in srgb, var(--tone) 45%, transparent)}
+.verdict::before{content:"";width:0.365rem;height:0.365rem;border-radius:50%;background:currentColor}
 
 /* Case papers */
-.case{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:clamp(20px,3.4vw,40px);margin-top:28px;scroll-margin-top:16px}
-.case-top{display:grid;gap:12px;padding-bottom:22px;border-bottom:1px solid var(--rule);margin-bottom:26px}
-.case-top h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:700;line-height:1.1}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);border-radius:3px;padding:2px 8px;white-space:nowrap}
-.chip.pub{color:var(--accent);border-color:var(--accent)}
-a.chip.pdf{color:var(--sheet);background:var(--accent);border-color:var(--accent);text-decoration:none}
-a.chip.pdf:hover{background:var(--ink);border-color:var(--ink)}
-.case-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
-@media (min-width:900px){.case-grid{grid-template-columns:minmax(0,17.5rem) minmax(0,1fr);gap:48px}}
-.rail{display:grid;gap:22px;align-content:start}
-.rail dl{margin:0;display:grid;gap:22px}
-.rail dt{margin-bottom:6px}
-.rail dd{margin:0;font-size:.95rem;color:var(--ink-2)}
-.rail dd.question{font-family:var(--f-display);font-stretch:87.5%;font-size:1.25rem;font-weight:600;line-height:1.25;color:var(--ink)}
-.verdict{display:inline-block;font-family:var(--f-display);font-stretch:87.5%;font-weight:700;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px 3px;border:1.5px solid currentColor;border-radius:2px;margin-bottom:8px}
-.verdict.go{color:var(--go);background:var(--go-soft)}
-.verdict.hold{color:var(--hold);background:var(--hold-soft)}
-.verdict.find{color:var(--accent);background:var(--accent-soft)}
-.call-text{color:var(--ink)}
-.evidence{display:grid;gap:30px;min-width:0}
+.case{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r-lg);padding:clamp(1.042rem,calc(1.99452 * var(--vw,1vw)),2.292rem);margin-top:1.458rem;box-shadow:var(--shadow-sm)}
+#cases + .case{margin-top:clamp(2.083rem,calc(2.7702 * var(--vw,1vw)),2.917rem)}
+.case-head{display:grid;gap:0.938rem;padding-bottom:1.25rem;border-bottom:1px solid var(--rule);margin-bottom:1.458rem}
+.kicker{display:flex;align-items:baseline;gap:0.625rem}
+.kicker .no{font-family:var(--f-figure);font-weight:800;font-size:clamp(2.2rem,calc(2.21616 * var(--vw,1vw)),3.8rem);line-height:1;color:var(--tone)}
+.case-head h2{font-family:var(--f-figure);font-weight:800;font-size:clamp(2rem,calc(2.32693 * var(--vw,1vw)),4.4rem);line-height:1.04;letter-spacing:-.01em;margin:clamp(0.833rem,calc(0.88645 * var(--vw,1vw)),1.667rem) 0 1.042rem}
+.chips{display:flex;flex-wrap:wrap;gap:0.312rem}
+.chip{font-size:.74rem;font-weight:500;color:var(--ink-2);background:var(--rule-2);border-radius:52.031rem;padding:0.208rem 0.521rem;white-space:nowrap}
+.chip.pub{color:var(--accent);background:var(--accent-soft)}
+.pdf-btn{display:inline-flex;align-items:center;justify-self:start;gap:0.469rem;min-height:2.292rem;padding:0 0.938rem;border-radius:52.031rem;border:1px solid var(--ink);color:var(--ink);font-size:.88rem;font-weight:600;text-decoration:none;white-space:nowrap;transition:background-color .2s ease,color .2s ease}
+.pdf-btn:hover{background:var(--ink);color:var(--paper)}
 
-.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin:0}
-.fig{border-top:1px solid var(--rule);padding-top:10px;min-width:0}
-.fig dt{font-family:var(--f-mono);font-weight:500;font-size:clamp(1.25rem,2.6vw,1.6rem);line-height:1.15;font-variant-numeric:tabular-nums;color:var(--ink);overflow-wrap:anywhere}
-.fig dd{margin:6px 0 0;font-size:.86rem;color:var(--ink-2);line-height:1.4}
+.decision{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:1.042rem;padding:1.146rem 1.25rem;border-radius:var(--r);background:var(--panel);border:.11rem solid color-mix(in srgb, var(--tone) 35%, transparent);border-left:.48rem solid var(--tone)}
+@media (max-width:639px){.decision{padding:0.938rem 0.938rem 1.042rem;gap:0.938rem}.notice{padding:0.729rem 0.833rem;gap:0.208rem 0.625rem}.notice p{font-size:.9rem}}
+.decision dt{margin-bottom:0.521rem}
+.decision dd{margin:0}
+.decision .question{font-family:var(--f-display);font-weight:600;font-size:clamp(1.3rem,calc(1.21885 * var(--vw,1vw)),1.8rem);line-height:1.3;color:var(--ink)}
+.call-text{margin-top:0.625rem;color:var(--ink)}
+
+.figs{display:grid;grid-template-columns:minmax(0,1fr);gap:1.458rem;margin:clamp(1.458rem,calc(1.66212 * var(--vw,1vw)),2.292rem) 0 0}
+@media (min-width:700px){.figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.458rem,calc(1.66212 * var(--vw,1vw)),2.708rem) clamp(1.667rem,calc(2.21616 * var(--vw,1vw)),4.583rem)}}
+.fig{border-top:3px solid var(--ink);padding-top:0.833rem;min-width:0;container-type:inline-size}
+.fig dt{font-size:min(var(--fig),15cqi)}
+.fig dd{margin:0.625rem 0 0;font-size:.9rem;color:var(--ink-2);line-height:1.45}
+
+.case-body{display:grid;grid-template-columns:minmax(0,1fr);gap:1.667rem;margin-top:1.875rem}
+.aside{margin:0;display:grid;gap:1.25rem;align-content:start}
+.aside dd{margin:0.417rem 0 0;font-size:.94rem;color:var(--ink-2)}
+.main-col{display:grid;gap:1.667rem;min-width:0}
 
 /* Charts (CSS, drawn to one scale per chart) */
-figure.chart{margin:0;padding:18px 18px 14px;border:1px solid var(--rule);border-radius:3px;display:grid;gap:14px;min-width:0}
-.chart-title{font-weight:600;font-size:.95rem}
-.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.8rem;color:var(--ink-2)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:1px;margin-right:6px;vertical-align:-1px}
-.rows{display:grid;gap:14px}
-.brow{display:grid;grid-template-columns:minmax(0,1fr) 4.4rem;column-gap:12px;row-gap:5px;align-items:center}
+figure.chart{margin:0;padding:1.042rem 1.042rem 0.833rem;border:1px solid var(--rule);border-radius:var(--r);display:grid;gap:0.729rem;min-width:0;background:var(--sheet)}
+.chart-title{font-weight:600;font-size:.95rem;line-height:1.4}
+.legend{display:flex;flex-wrap:wrap;gap:0.208rem 0.833rem;font-size:.8rem;color:var(--ink-2)}
+.legend i{display:inline-block;width:0.521rem;height:0.521rem;border-radius:0.104rem;margin-right:0.312rem;vertical-align:-1px}
+.rows{display:grid;gap:0.729rem}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) 4.4rem;column-gap:0.625rem;row-gap:0.26rem;align-items:center}
 .brow.pair{grid-template-columns:3.4rem minmax(0,1fr) 3.4rem}
 .blabel{grid-column:1/-1;font-size:.86rem;color:var(--ink-2);line-height:1.35}
-.btag{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
-.bval{font-family:var(--f-mono);font-size:.86rem;font-variant-numeric:tabular-nums;text-align:right;color:var(--ink)}
-.track{position:relative;height:12px;background:var(--rule-2);border-radius:1px}
-.track .fill{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--accent);border-radius:1px}
+.btag{font-size:.7rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+.bval{font-size:.86rem;font-weight:500;font-variant-numeric:tabular-nums;text-align:right;color:var(--ink)}
+.track{position:relative;height:.62rem;background:var(--rule-2);border-radius:0.156rem}
+.track .fill{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--accent);border-radius:0.156rem}
 .track .fill.muted{background:var(--bar-muted)}
 .track.line{background:transparent}
 .track.line::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--rule)}
 .track.ref::after{content:"";position:absolute;left:var(--ref);top:-5px;bottom:-5px;border-left:1.5px dashed var(--hold)}
-.dot{position:absolute;left:var(--x);top:50%;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);background:var(--accent);z-index:1}
+.dot{position:absolute;left:var(--x);top:50%;width:.62rem;height:.62rem;border-radius:50%;transform:translate(-50%,-50%);background:var(--accent);z-index:1}
 .dot.price{background:var(--hold)}
 .dot.ring{background:var(--sheet);border:2px solid var(--accent)}
-.band{position:absolute;left:var(--x);width:var(--w);top:1px;bottom:1px;background:var(--accent-soft);border:1px solid var(--accent);border-radius:1px}
-.axis{position:relative;height:1.1rem;font-family:var(--f-mono);font-size:.68rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.band{position:absolute;left:var(--x);width:var(--w);top:1px;bottom:1px;background:var(--accent-soft);border:1px solid var(--accent);border-radius:0.156rem}
+.axis{position:relative;height:1.1rem;font-size:.7rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
 .axis span{position:absolute;left:var(--x);transform:translateX(-50%);white-space:nowrap}
 .axis span.first{transform:none}
 .axis span.last{transform:translateX(-100%)}
-figure.chart figcaption{font-size:.78rem;color:var(--ink-3);line-height:1.45}
-.atpricing{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:10px 12px;background:var(--rule-2);border-left:2px solid var(--ink-3);border-radius:2px}
+@media (max-width:639px){
+  .brow.pair{grid-template-columns:2.9rem minmax(0,1fr) 3.1rem;column-gap:0.417rem}
+  .brow{grid-template-columns:minmax(0,1fr) 3.6rem;column-gap:0.417rem}
+  .btag,.axis{font-size:.6rem}
+  .bval{font-size:.8rem}
+  .axis .minor{display:none}
+}
+figure.chart figcaption{font-size:.78rem;color:var(--ink-3);line-height:1.5}
+.atpricing{display:flex;flex-wrap:wrap;align-items:baseline;gap:0.208rem 0.729rem;padding:0.521rem 0.729rem;background:var(--panel);border:1px solid var(--rule-2);border-left:3px solid var(--ink-3);border-radius:0.312rem}
 .atpricing .label{color:var(--ink-2)}
-.atpricing .ap-vals{font-family:var(--f-mono);font-size:.86rem;font-variant-numeric:tabular-nums;color:var(--ink)}
+.atpricing .ap-vals{font-size:.86rem;font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink)}
 
-.drivers h3,.why h3,.prov h3{font-family:var(--f-mono);font-stretch:normal;font-size:.72rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
-.drivers ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.drivers li{position:relative;padding-left:20px;max-width:66ch}
-.drivers li::before{content:"";position:absolute;left:2px;top:.68em;width:8px;height:1.5px;background:var(--accent)}
-.why{border-left:2px solid var(--accent);padding:2px 0 2px 16px}
-.why p{max-width:64ch}
-.prov{display:grid;gap:14px;padding-top:18px;border-top:1px solid var(--rule)}
-@media (min-width:700px){.prov{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
-.prov p{font-size:.86rem;color:var(--ink-2)}
+.drivers h3,.why h3,.prov-body h3{font-size:.72rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);margin-bottom:0.625rem}
+.drivers ul{margin:0;padding:0;list-style:none;display:grid;gap:0.625rem}
+.drivers li{position:relative;padding-left:1.146rem}
+.drivers li::before{content:"";position:absolute;left:0.156rem;top:.62em;width:0.365rem;height:0.365rem;border-radius:0.104rem;background:var(--tone)}
+.why{background:var(--accent-soft);border-radius:var(--r);padding:0.938rem 1.146rem}
+.why h3{color:var(--accent)}
 
-/* Origination brief */
-.brief{margin-top:28px;border:1px solid var(--rule);border-radius:4px;padding:22px clamp(20px,3.4vw,40px);display:grid;gap:10px;background:var(--sheet)}
-.brief h2{font-size:1.3rem;font-weight:600}
-.brief p{max-width:70ch;color:var(--ink-2)}
+details.prov{margin-top:1.667rem;border-top:1px solid var(--rule)}
+details.prov summary{display:flex;align-items:center;justify-content:space-between;gap:0.625rem;min-height:2.708rem;padding-top:0.312rem;cursor:pointer;list-style:none;font-weight:600;font-size:.92rem;color:var(--ink)}
+details.prov summary::-webkit-details-marker{display:none}
+details.prov summary .hint{font-weight:500;color:var(--ink-3);font-size:.82rem;margin-left:0.417rem}
+details.prov summary svg{color:var(--ink-3);transition:transform .2s ease}
+details.prov[open] summary svg{transform:rotate(180deg)}
+details.prov summary:hover{color:var(--accent)}
+.prov-body{display:grid;gap:0.938rem;padding:0.417rem 0 0.208rem}
+@media (min-width:700px){.prov-body{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.667rem}}
+.prov-body p{font-size:.88rem;color:var(--ink-2)}
 
 /* Method + disclosure */
-.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:0 40px;border-top:2px solid var(--ink)}
-@media (min-width:760px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.item{padding-block:14px;border-bottom:1px solid var(--rule)}
-.item b{font-weight:600}
-.item p{color:var(--ink-2);font-size:.95rem}
-.item p b{color:var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:0.729rem}
+@media (min-width:700px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.item{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:0.938rem 1.042rem}
+.item b{display:block;font-weight:600;color:var(--ink);margin-bottom:0.208rem}
+.item p{color:var(--ink-2);font-size:.94rem}
+#disclosure .item{background:transparent;border-radius:0;border:0;border-top:1px solid var(--rule);padding:1.35rem 0 1.6rem}
+#disclosure .item b{margin-bottom:.55rem}
+#disclosure .item p{line-height:1.65}
+@media (min-width:700px){#disclosure .cols{gap:.6rem 3rem}}
 
-footer{margin-top:56px;padding-block:28px 48px;border-top:2px solid var(--ink)}
-.foot{display:grid;gap:16px}
-@media (min-width:760px){.foot{grid-template-columns:minmax(0,1fr) auto;align-items:end}}
-.foot p{color:var(--ink-2);font-size:.92rem;max-width:58ch}
-.foot .links{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.95rem}
+/* Footer */
+.site-foot{margin:clamp(3.75rem,calc(4.98636 * var(--vw,1vw)),6.667rem) 0 clamp(0.417rem,calc(0.66481 * var(--vw,1vw)),1.042rem)}
+.site-foot .wrap{padding-block:clamp(45px,calc(3.32424 * var(--vw,1vw)),52px) max(58px, env(safe-area-inset-bottom, 0px))}
+.foot{display:grid;gap:1.146rem}
+/* Footer from 640px: name left, links right, both spanning the same height. Negative margins trim each block
+   to cap top and baseline (Inter / Inter Tight: ascent .97, descent .24, cap .7275), so the name's cap top lines
+   up with the e-mail and its baseline with "Back to top". Margins, not text-box: Safari draws the underline of a
+   text-box-trimmed link through the letters. */
+@media (min-width:640px){
+  .site-foot .foot{grid-template-columns:minmax(0,1fr) auto;align-items:stretch;gap:2rem}
+  .site-foot .foot .links{flex-direction:column;flex-wrap:nowrap;align-items:flex-end;justify-content:space-between;gap:.5em;text-align:right}
+  .site-foot .foot .links a{display:block;min-height:0;line-height:1.2;margin-block:-.2375em -.235em}
+  .site-foot .foot .links a svg{display:inline-block;vertical-align:-.05em;margin-left:.3em}
+  .site-foot .foot > div:first-child{display:flow-root}
+  .site-foot .foot-name{margin-block:-.1275em -.125em}
+}
+.foot-name{font-family:var(--f-figure);font-weight:800;font-size:clamp(2.4rem,calc(3.87828 * var(--vw,1vw)),6.5rem);line-height:.98;letter-spacing:.01em;word-spacing:.06em;text-transform:uppercase}
+.foot .links{display:flex;flex-wrap:wrap;gap:0.208rem 1.146rem;font-size:.94rem}
+.foot .links a{color:var(--cover-ink);text-decoration-color:var(--cover-mark);display:inline-flex;align-items:center;gap:0.312rem;min-height:2.292rem}
 
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.card:hover{transform:none!important}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-/* Print / PDF: A4, light, each case on its own page, nothing split mid-block. Screen layout is unchanged. */
+
+.notice svg{width:1.05rem;height:1.05rem}
+.pdf-btn svg{width:.85rem;height:.85rem}
+details.prov summary svg{width:.95rem;height:.95rem}
+.card h3 svg,.foot .links svg{width:.75rem;height:.75rem}
+
+/* Screen type floor: secondary text, labels and chart text brought up to a normal reading size next to the
+   large display type. Screen only, so the A4 print layout keeps its own sizes. */
+@media screen{
+  .label,.cover .notice .label,.drivers h3,.why h3,.prov-body h3{font-size:.8rem}
+  .chip{font-size:.84rem;padding:0.26rem 0.625rem}
+  .verdict{font-size:.82rem}
+  .pdf-btn,.atpricing .ap-vals,.fig dd,.blabel,.bval,.prov-body p{font-size:.95rem}
+  .contact dd,.notice p,.card h3,.aside dd,.item p,.foot .links,details.prov summary{font-size:1rem}
+  .card .tag{font-size:.84rem}
+  .card .kfig .cap,figure.chart figcaption,details.prov summary .hint{font-size:.9rem}
+  .card .idx{font-size:1.05rem}
+  .chart-title{font-size:1.05rem}
+  .legend{font-size:.9rem}
+  .btag{font-size:.78rem}
+  .axis{font-size:.8rem;height:1.3rem}
+  .brow{grid-template-columns:minmax(0,1fr) 5.4rem}
+  .brow.pair{grid-template-columns:4.4rem minmax(0,1fr) 4.4rem}
+  .contact a[href^="mailto:"]{font-size:min(1rem,calc(2.38241 * var(--vw,1vw)))}
+  figure.chart{container-type:inline-size}
+}
+/* Left project menu (wide screens) and the content inset */
+.projects{display:none}
+@media (min-width:768px){main.wrap{padding-left:calc(1.46rem + 1cm);padding-right:calc(1.46rem + 1cm)}}
+@media (min-width:1200px){
+  .layout{display:grid;grid-template-columns:var(--side) minmax(0,1fr);align-items:start}
+  main.wrap{padding-left:1cm}
+  .projects{display:block;position:sticky;top:calc(var(--bar-h) + .9rem);max-height:calc(100vh - var(--bar-h) - 1.8rem);overscroll-behavior:contain;overflow:auto;margin-top:clamp(2.5rem,calc(3.32424 * var(--vw,1vw)),3.75rem);padding:0 .2rem 1rem max(16px,.9rem);font-size:.8rem;color:var(--page-ink-2);scrollbar-width:thin}
+  .toplinks .case-link{display:none}
+}
+.projects .label{display:block;color:var(--page-ink-3);font-size:.7em;margin:0 0 .5em}
+.proj-list{list-style:none;margin:0;padding:0;display:grid;gap:.15em}
+.proj-list a{display:block;margin-left:-.92em;padding:.45em .7em .55em;border-radius:.5em;border-left:.22em solid transparent;color:var(--page-ink-2);text-decoration:none;line-height:1.18;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.proj-list a:hover{background:rgba(255,255,255,.06);color:var(--page-ink)}
+.proj-list a[aria-current]{background:rgba(255,255,255,.09);border-left-color:var(--cover-mark);color:var(--page-ink)}
+.proj-list .pn{font-family:var(--f-figure);font-weight:800;font-size:1.15em;line-height:1;color:var(--cover-mark);margin-right:.45em}
+.proj-list .pl{display:inline;font-family:var(--f-figure);font-weight:800;font-size:1.15em;line-height:1;letter-spacing:.01em;text-transform:uppercase;color:var(--cover-mark)}
+.proj-list .pt{display:inline}
+.proj-list .pl::after{content:"";display:block;height:.2em}
+.proj-more{position:relative;display:flex;flex-wrap:nowrap;gap:.2em;margin:.6em 0 0 -.43em;padding-top:.5em;white-space:nowrap}
+.proj-more::before{content:"";position:absolute;top:0;left:.43em;right:0;border-top:1px solid var(--page-rule)}
+.proj-more a{color:var(--page-ink-2);text-decoration:none;padding:.3em .5em;border-radius:.4em;font-size:.86em}
+.proj-more a:hover,.proj-more a[aria-current]{color:var(--page-ink);background:rgba(255,255,255,.06)}
+.projects a:focus-visible{outline-color:var(--cover-mark)}
+
+/* Hero sizes in em of .cover-inner (15.55px on phones, fluid above). */
+.cover .label{font-size:.8em}
+.cover .contact{display:grid;grid-template-columns:minmax(0,1fr)}
+/* Two contact columns only when each can hold the e-mail on one line (em = hero text size). */
+/* Contact rows: label beside value wherever the column can hold the e-mail on one line. */
+@media (min-width:560px){.cover .cover-inner .contact > div{grid-template-columns:6.6em minmax(0,1fr);row-gap:0;column-gap:1em}}
+.cover .contact > div{grid-column:auto;display:grid;grid-template-columns:minmax(0,1fr);row-gap:.12em;padding-block:.55em}
+.cover .contact dd{font-size:1em}
+.cover .contact a[href^="mailto:"]{font-size:min(1em,calc(2.38241 * var(--vw,1vw)))}
+.cover .notice{margin-top:2.8em;padding:.95em 1.15em;gap:.5em .75em}
+.cover .notice p{font-size:1em}
+.cover .notice .label{font-size:.8em;padding:.2em .6em}
+.cover .notice svg{width:1.05em;height:1.05em}
+@media (max-width:639px){.cover .notice{padding:.85em}}
+
+/* Narrow charts drop the crowded end tick (uneven last interval) so tick labels never collide. */
+@container (max-width:23rem){.axis .minor{display:none}}
+@container (max-width:15rem){.axis .mid{display:none}}
+@media screen and (max-width:639px){
+  figure.chart{padding:0.833rem 0.625rem 0.729rem}
+  .brow.pair{grid-template-columns:3.2rem minmax(0,1fr) 3.7rem;column-gap:0.417rem}
+  .brow{grid-template-columns:minmax(0,1fr) 4.4rem;column-gap:0.417rem}
+  .btag,.axis{font-size:.68rem}
+  .bval{font-size:.86rem}
+  .card .kfig .cap,figure.chart figcaption{font-size:.88rem}
+}
+
+/* Print / PDF: A4, light, each case on its own page, nothing split mid-block. */
 .print-only{display:none}
 @media print{
+  html{--vw:1vw!important}
   @page{size:A4;margin:12mm 13mm}
-  :root{color-scheme:light}
-  html{font-size:10.5px}
-  body{font-size:10.5px;line-height:1.45;background:#fff}
+  :root{color-scheme:light;--page:#FFFFFF;--page-ink:#1C1517;--page-ink-2:#4A4245;--page-ink-3:#6A6265;--page-rule:#DAD9DC}
+  .fluid,.blob-wrap,.drip-wrap,.projects{display:none}
+  .layout{display:block}
+  .cover{--drip:0px}
+  .cover-inner,.foot{padding-inline:0}
+  .cover,.site-foot{--cover:#FFFFFF;--cover-2:var(--panel);--cover-ink:var(--ink);--cover-ink-2:var(--ink-2);--cover-rule:var(--rule);--cover-mark:var(--accent)}
+  html{font-size:10.5px;scroll-padding-top:0}
+  body{font-size:10.5px;line-height:1.4;background:#fff}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .topbar,.skip,.card h3 svg{display:none}
   .wrap{max-width:none;padding-left:0;padding-right:0}
-  .masthead{padding-block:0 14px}
-  .mast-grid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:end}
-  .masthead h1{font-size:3.2rem}
-  nav.index-links{display:none}
+  .cover{padding-block:0;margin-top:0}
+  .cover-inner{font-size:10.5px}
+  .hero-head{max-width:none}
+  .hero-grid,.cover .notice{font-size:10.5px}
+  .cover .contact{grid-template-columns:minmax(0,1fr)}
+  .hero-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+  .contact,.case,.card{box-shadow:none}
+  .contact > div{padding-block:7px}
+  .contact dd{font-size:.92rem;overflow-wrap:normal}
   .print-only{display:block}
-  .print-note{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.04em;color:var(--accent);margin-top:10px}
-  .notice{margin-top:16px}
+  .print-note{font-size:.85rem;font-weight:600;color:var(--accent);margin-top:10px}
+  .notice{margin-top:16px;padding:12px 16px;background:var(--panel)}
   section.block{padding-block:20px 0}
-  .qrow{grid-template-columns:7rem minmax(0,1fr) minmax(0,13rem);align-items:baseline}
+  .block-head{margin-bottom:14px}
+  .block-head h2{font-size:2.4rem}
+  .kicker .no{font-size:2.2rem}
+  .cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .card{padding:12px 14px 14px;gap:8px;transform:none}
+  .card .kfig b{font-size:2.1rem}
   .case{break-before:page;margin-top:0;border:0;border-radius:0;padding:0;background:transparent}
-  .case-top{padding-bottom:14px;margin-bottom:18px}
-  .case-grid{grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:26px}
-  .evidence,.rail dl,.drivers ul{display:block}
-  .evidence>*+*{margin-top:14px}
-  .evidence>figure.chart{margin-top:16px}
-  .rail dl>div+div{margin-top:12px}
-  .drivers li+li{margin-top:5px}
-  .figs{gap:8px 18px}
-  .fig dt{font-size:1.35rem}
-  .case-top h2{font-size:1.9rem}
-  figure.chart{padding:11px 14px 9px;gap:8px}
-  .rows{gap:8px}
-  .track{height:9px}
-  .why{padding-left:12px}
-  .prov{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-  .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .foot{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+  #cases + .case{margin-top:0}
+  .case-head{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;padding-bottom:10px;margin-bottom:12px}
+  .case-head h2{font-size:2.2rem;margin:6px 0 8px}
+  .chip{padding:2px 8px}
+  .pdf-btn{min-height:0;padding:4px 12px}
+  .decision{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px;padding:10px 14px}
+  .decision dt{margin-bottom:5px}
+  .decision .question{font-size:1.3rem}
+  .verdict{padding:4px 10px}
+  .call-text{margin-top:6px}
+  .figs{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 18px;margin-top:12px}
+  .decision .question{font-size:1.3rem}
+  .fig{padding-top:6px}
+  .fig dt{font-size:1.9rem}
+  .fig dd{max-width:none}
+  .fig dd{margin-top:4px}
+  .case-body{grid-template-columns:minmax(0,14.5rem) minmax(0,1fr);gap:24px;margin-top:14px}
+  .aside{position:static}
+  .aside,.main-col,.drivers ul{display:block}
+  .aside>div+div{margin-top:10px}
+  .aside dd{margin-top:4px;font-size:.92rem}
+  .main-col>*+*{margin-top:11px}
+  .drivers li{font-size:.96em}
+  .drivers li+li{margin-top:4px}
+  .drivers h3,.why h3,.prov-body h3{margin-bottom:5px}
+  figure.chart{padding:9px 12px 8px;gap:6px}
+  .legend{font-size:.76rem}
+  .rows{gap:6px}
+  .brow{row-gap:3px}
+  .track{height:8px}
+  .atpricing{padding:6px 10px}
+  .why{padding:8px 12px}
+  .why p{font-size:.96em}
+  details.prov{margin-top:10px}
+  details.prov summary{display:none}
+  .prov-body{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-top:8px}
+  .prov-body p{font-size:.84rem}
+  .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #method .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .item{padding:10px 14px}
   #method{break-before:page}
-  footer{margin-top:24px;padding-block:16px 0}
-  figure.chart,.figs,.fig,.drivers li,.why,.prov>div,.qrow,.item,.rail dl>div,.notice,footer{break-inside:avoid}
-  h2,h3,.case-top,.block-head{break-after:avoid}
+  .site-foot{margin:24px 0 0;color:var(--ink);border-top:2px solid var(--ink)}
+  .foot-name{font-size:2.2rem}
+  .site-foot .wrap{padding-block:14px 0}
+  .foot{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+  .foot .links a{color:var(--accent);min-height:0}
+  .foot .links .totop{display:none}
+  figure.chart,.figs,.fig,.drivers li,.why,.prov-body>div,.card,.item,.aside>div,.notice,.decision,.site-foot{break-inside:avoid}
+  h2,h3,.case-head,.block-head{break-after:avoid}
 }
+/* Closed sources print open (Chrome 131+). Kept apart so older engines skip only this rule. */
+@media print{details.prov::details-content{content-visibility:visible;display:block}}
 </style>
+<script>/* Keeps --vw equal to 1% of the window, refreshed on resize: some browsers (Safari) do not re-evaluate
+   font sizes written as clamp()/max() of vw when the window changes, leaving text at the size of the old window. */
+!function(){var d=document.documentElement,w=0;function f(){if(innerWidth!==w){w=innerWidth;d.style.setProperty('--vw',w/100+'px')}}f();addEventListener('resize',f);addEventListener('pageshow',f);if(window.ResizeObserver)new ResizeObserver(f).observe(d)}()</script>
 </head>
 <body>
-<div class="wrap">
+<a class="skip" href="#cases">Skip to the cases</a>
 
-<header class="masthead">
-  <div class="mast-grid">
-    <div>
-      <div class="label">Investment casebook · November 2026</div>
-      <h1>Liang-Yu Lai</h1>
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Liang-Yu Lai, back to top"><span class="mono" aria-hidden="true">LL</span><span class="name">Liang-Yu Lai</span></a>
+    <nav class="toplinks" aria-label="Sections">
+      <a class="case-link" href="#nav-facility">NAV financing</a>
+      <a class="case-link" href="#teamsystem">Credit</a>
+      <a class="case-link" href="#beatrice">Value</a>
+      <a class="case-link" href="#dependence">Portfolio</a>
+      <a href="#method">Method</a>
+      <a href="#disclosure">Disclosure</a>
+    </nav>
+    <a class="top-cta" href="mailto:liangyu.chloestine.lai@gmail.com" aria-label="Email Liang-Yu Lai"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Email</span></a>
+  </div>
+</div>
+
+<header class="cover" id="top">
+  <div class="fluid" aria-hidden="true">
+  <div class="drip-wrap"><svg class="blob drips" viewBox="0 0 1000 162" preserveAspectRatio="none" focusable="false">
+    <defs><linearGradient id="gDrip" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="162"><stop offset="0" style="stop-color:var(--cover-deep)"/><stop offset=".06" style="stop-color:var(--cover-deep)"/><stop offset=".5" stop-color="#1C0810"/><stop offset="1" style="stop-color:color-mix(in srgb,#0B0507 45%,var(--page))"/></linearGradient><linearGradient id="gDripSoft" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="162"><stop offset="0" style="stop-color:var(--cover-deep)"/><stop offset=".06" style="stop-color:var(--cover-deep)"/><stop offset=".5" stop-color="#1A070D"/><stop offset="1" style="stop-color:color-mix(in srgb,#0B0507 45%,var(--page))"/></linearGradient></defs>
+    <rect class="b-main" x="3" y="0" width="994" height="8"/>
+    <path class="b-soft" d="M193,0 L193,8 C199.6,8 205,13.8 205,21 C205,35.1 203.6,54.9 203.6,68.6 C203.6,74.9 208.7,80 215,80 C221.3,80 226.4,74.9 226.4,68.6 C226.4,54.9 225,35.1 225,21 C225,13.8 230.4,8 237,8 L237,0 Z"><animate attributeName="d" dur="9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M193,0 L193,8 C199.6,8 205,13.8 205,21 C205,35.1 203.6,54.9 203.6,68.6 C203.6,74.9 208.7,80 215,80 C221.3,80 226.4,74.9 226.4,68.6 C226.4,54.9 225,35.1 225,21 C225,13.8 230.4,8 237,8 L237,0 Z;M193.5,0 L193.5,8 C200.1,8 205.5,13.8 205.5,21 C205.5,40.9 203.6,72.5 203.6,86.2 C203.6,92.5 208.7,97.6 215,97.6 C221.3,97.6 226.4,92.5 226.4,86.2 C226.4,72.5 224.5,40.9 224.5,21 C224.5,13.8 229.9,8 236.5,8 L236.5,0 Z;M193,0 L193,8 C199.6,8 205,13.8 205,21 C205,35.1 203.6,54.9 203.6,68.6 C203.6,74.9 208.7,80 215,80 C221.3,80 226.4,74.9 226.4,68.6 C226.4,54.9 225,35.1 225,21 C225,13.8 230.4,8 237,8 L237,0 Z"/></path>
+    <path class="b-soft" d="M409,0 L409,8 C415.6,8 421,13.8 421,21 C421,40.5 419.7,73.4 419.7,85.7 C419.7,91.4 424.4,96 430,96 C435.6,96 440.3,91.4 440.3,85.7 C440.3,73.4 439,40.5 439,21 C439,13.8 444.4,8 451,8 L451,0 Z"><animate attributeName="d" dur="11s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M409,0 L409,8 C415.6,8 421,13.8 421,21 C421,40.5 419.7,73.4 419.7,85.7 C419.7,91.4 424.4,96 430,96 C435.6,96 440.3,91.4 440.3,85.7 C440.3,73.4 439,40.5 439,21 C439,13.8 444.4,8 451,8 L451,0 Z;M409.4,0 L409.4,8 C416,8 421.4,13.8 421.4,21 C421.4,45.6 419.7,88.8 419.7,101.1 C419.7,106.7 424.4,111.4 430,111.4 C435.6,111.4 440.3,106.7 440.3,101.1 C440.3,88.8 438.6,45.6 438.6,21 C438.6,13.8 444,8 450.6,8 L450.6,0 Z;M409,0 L409,8 C415.6,8 421,13.8 421,21 C421,40.5 419.7,73.4 419.7,85.7 C419.7,91.4 424.4,96 430,96 C435.6,96 440.3,91.4 440.3,85.7 C440.3,73.4 439,40.5 439,21 C439,13.8 444.4,8 451,8 L451,0 Z"/></path>
+    <path class="b-soft" d="M637,0 L637,8 C646.9,8 655,13.8 655,21 C655,31 654,52.4 654,62 C654,66.4 657.6,70 662,70 C666.4,70 670,66.4 670,62 C670,52.4 669,31 669,21 C669,13.8 673,8 678,8 L678,0 Z"><animate attributeName="d" dur="8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M637,0 L637,8 C646.9,8 655,13.8 655,21 C655,31 654,52.4 654,62 C654,66.4 657.6,70 662,70 C666.4,70 670,66.4 670,62 C670,52.4 669,31 669,21 C669,13.8 673,8 678,8 L678,0 Z;M637.4,0 L637.4,8 C647.3,8 655.4,13.8 655.4,21 C655.4,36.9 654,69.9 654,79.5 C654,83.9 657.6,87.5 662,87.5 C666.4,87.5 670,83.9 670,79.5 C670,69.9 668.6,36.9 668.6,21 C668.6,13.8 672.6,8 677.6,8 L677.6,0 Z;M637,0 L637,8 C646.9,8 655,13.8 655,21 C655,31 654,52.4 654,62 C654,66.4 657.6,70 662,70 C666.4,70 670,66.4 670,62 C670,52.4 669,31 669,21 C669,13.8 673,8 678,8 L678,0 Z"/></path>
+    <path class="b-soft" d="M905.5,0 L905.5,8 C910.7,8 915,13.8 915,21 C915,27.5 914,42.4 914,52 C914,56.4 917.6,60 922,60 C926.4,60 930,56.4 930,52 C930,42.4 929,27.5 929,21 C929,13.8 934.6,8 941.5,8 L941.5,0 Z"><animate attributeName="d" dur="8.5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M905.5,0 L905.5,8 C910.7,8 915,13.8 915,21 C915,27.5 914,42.4 914,52 C914,56.4 917.6,60 922,60 C926.4,60 930,56.4 930,52 C930,42.4 929,27.5 929,21 C929,13.8 934.6,8 941.5,8 L941.5,0 Z;M905.9,0 L905.9,8 C911.1,8 915.4,13.8 915.4,21 C915.4,33.6 914,60.4 914,70 C914,74.4 917.6,78 922,78 C926.4,78 930,74.4 930,70 C930,60.4 928.6,33.6 928.6,21 C928.6,13.8 934.2,8 941.1,8 L941.1,0 Z;M905.5,0 L905.5,8 C910.7,8 915,13.8 915,21 C915,27.5 914,42.4 914,52 C914,56.4 917.6,60 922,60 C926.4,60 930,56.4 930,52 C930,42.4 929,27.5 929,21 C929,13.8 934.6,8 941.5,8 L941.5,0 Z"/></path>
+    <path class="b-main" d="M108.2,0 L108.2,8 C119.1,8 128,16.9 128,27.8 C128,45.7 124.9,48.8 124.9,78.9 C124.9,92.7 136.2,104 150,104 C163.8,104 175.1,92.7 175.1,78.9 C175.1,48.8 172,45.7 172,27.8 C172,16.9 180.9,8 191.8,8 L191.8,0 Z"><animate attributeName="d" dur="9.5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M108.2,0 L108.2,8 C119.1,8 128,16.9 128,27.8 C128,45.7 124.9,48.8 124.9,78.9 C124.9,92.7 136.2,104 150,104 C163.8,104 175.1,92.7 175.1,78.9 C175.1,48.8 172,45.7 172,27.8 C172,16.9 180.9,8 191.8,8 L191.8,0 Z;M109.3,0 L109.3,8 C120.2,8 129.1,16.4 129.1,26.8 C129.1,50.9 124.9,65.5 124.9,95.6 C124.9,109.4 136.2,120.6 150,120.6 C163.8,120.6 175.1,109.4 175.1,95.6 C175.1,65.5 170.9,50.9 170.9,26.8 C170.9,16.4 179.8,8 190.7,8 L190.7,0 Z;M108.2,0 L108.2,8 C119.1,8 128,16.9 128,27.8 C128,45.7 124.9,48.8 124.9,78.9 C124.9,92.7 136.2,104 150,104 C163.8,104 175.1,92.7 175.1,78.9 C175.1,48.8 172,45.7 172,27.8 C172,16.9 180.9,8 191.8,8 L191.8,0 Z"/></path>
+    <path class="b-main" d="M239,0 L239,8 C245.6,8 251,13.8 251,21 C251,27.5 249.5,30.4 249.5,45.5 C249.5,52.4 255.1,58 262,58 C268.9,58 274.5,52.4 274.5,45.5 C274.5,30.4 273,27.5 273,21 C273,13.8 278.4,8 285,8 L285,0 Z"><animate attributeName="d" dur="7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M239,0 L239,8 C245.6,8 251,13.8 251,21 C251,27.5 249.5,30.4 249.5,45.5 C249.5,52.4 255.1,58 262,58 C268.9,58 274.5,52.4 274.5,45.5 C274.5,30.4 273,27.5 273,21 C273,13.8 278.4,8 285,8 L285,0 Z;M239.6,0 L239.6,8 C246.2,8 251.6,13.8 251.6,21 C251.6,33.3 249.5,47.8 249.5,62.9 C249.5,69.8 255.1,75.4 262,75.4 C268.9,75.4 274.5,69.8 274.5,62.9 C274.5,47.8 272.4,33.3 272.4,21 C272.4,13.8 277.8,8 284.4,8 L284.4,0 Z;M239,0 L239,8 C245.6,8 251,13.8 251,21 C251,27.5 249.5,30.4 249.5,45.5 C249.5,52.4 255.1,58 262,58 C268.9,58 274.5,52.4 274.5,45.5 C274.5,30.4 273,27.5 273,21 C273,13.8 278.4,8 285,8 L285,0 Z"/></path>
+    <path class="b-main" d="M293,0 L293,8 C307.9,8 320,20.1 320,35 C320,63.3 315.8,74.8 315.8,115.8 C315.8,134.6 331.2,150 350,150 C368.8,150 384.2,134.6 384.2,115.8 C384.2,74.8 380,63.3 380,35 C380,20.1 392.1,8 407,8 L407,0 Z"><animate attributeName="d" dur="12s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M293,0 L293,8 C307.9,8 320,20.1 320,35 C320,63.3 315.8,74.8 315.8,115.8 C315.8,134.6 331.2,150 350,150 C368.8,150 384.2,134.6 384.2,115.8 C384.2,74.8 380,63.3 380,35 C380,20.1 392.1,8 407,8 L407,0 Z;M294.5,0 L294.5,8 C309.4,8 321.5,19.5 321.5,33.7 C321.5,65 315.8,82.3 315.8,123.3 C315.8,142.1 331.2,157.5 350,157.5 C368.8,157.5 384.2,142.1 384.2,123.3 C384.2,82.3 378.5,65 378.5,33.7 C378.5,19.5 390.6,8 405.5,8 L405.5,0 Z;M293,0 L293,8 C307.9,8 320,20.1 320,35 C320,63.3 315.8,74.8 315.8,115.8 C315.8,134.6 331.2,150 350,150 C368.8,150 384.2,134.6 384.2,115.8 C384.2,74.8 380,63.3 380,35 C380,20.1 392.1,8 407,8 L407,0 Z"/></path>
+    <path class="b-main" d="M453.5,0 L453.5,8 C461,8 467,14 467,21.5 C467,36.7 464.9,44.4 464.9,64.9 C464.9,74.3 472.6,82 482,82 C491.4,82 499.1,74.3 499.1,64.9 C499.1,44.4 497,36.7 497,21.5 C497,14 503,8 510.5,8 L510.5,0 Z"><animate attributeName="d" dur="8.5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M453.5,0 L453.5,8 C461,8 467,14 467,21.5 C467,36.7 464.9,44.4 464.9,64.9 C464.9,74.3 472.6,82 482,82 C491.4,82 499.1,74.3 499.1,64.9 C499.1,44.4 497,36.7 497,21.5 C497,14 503,8 510.5,8 L510.5,0 Z;M454.3,0 L454.3,8 C461.8,8 467.8,13.8 467.8,21 C467.8,42.6 464.9,62.4 464.9,82.9 C464.9,92.3 472.6,100 482,100 C491.4,100 499.1,92.3 499.1,82.9 C499.1,62.4 496.2,42.6 496.2,21 C496.2,13.8 502.2,8 509.7,8 L509.7,0 Z;M453.5,0 L453.5,8 C461,8 467,14 467,21.5 C467,36.7 464.9,44.4 464.9,64.9 C464.9,74.3 472.6,82 482,82 C491.4,82 499.1,74.3 499.1,64.9 C499.1,44.4 497,36.7 497,21.5 C497,14 503,8 510.5,8 L510.5,0 Z"/></path>
+    <path class="b-main" d="M522.3,0 L522.3,8 C538.7,8 552,21.3 552,37.7 C552,56.1 547.4,45.2 547.4,90.4 C547.4,111.1 564.3,128 585,128 C605.7,128 622.6,111.1 622.6,90.4 C622.6,45.2 618,56.1 618,37.7 C618,21.3 626.1,8 636,8 L636,0 Z"><animate attributeName="d" dur="11s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M522.3,0 L522.3,8 C538.7,8 552,21.3 552,37.7 C552,56.1 547.4,45.2 547.4,90.4 C547.4,111.1 564.3,128 585,128 C605.7,128 622.6,111.1 622.6,90.4 C622.6,45.2 618,56.1 618,37.7 C618,21.3 626.1,8 636,8 L636,0 Z;M523.9,0 L523.9,8 C540.3,8 553.6,20.6 553.6,36.2 C553.6,60.5 547.4,60.6 547.4,105.7 C547.4,126.4 564.3,143.4 585,143.4 C605.7,143.4 622.6,126.4 622.6,105.7 C622.6,60.6 616.4,60.5 616.4,36.2 C616.4,20.6 624.5,8 634.4,8 L634.4,0 Z;M522.3,0 L522.3,8 C538.7,8 552,21.3 552,37.7 C552,56.1 547.4,45.2 547.4,90.4 C547.4,111.1 564.3,128 585,128 C605.7,128 622.6,111.1 622.6,90.4 C622.6,45.2 618,56.1 618,37.7 C618,21.3 626.1,8 636,8 L636,0 Z"/></path>
+    <path class="b-main" d="M679,0 L679,8 C684,8 688,13.8 688,21 C688,23.5 686.3,21.5 686.3,32.3 C686.3,39.8 692.5,46 700,46 C707.5,46 713.7,39.8 713.7,32.3 C713.7,21.5 712,23.5 712,21 C712,13.8 717.4,8 724,8 L724,0 Z"><animate attributeName="d" dur="6.5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M679,0 L679,8 C684,8 688,13.8 688,21 C688,23.5 686.3,21.5 686.3,32.3 C686.3,39.8 692.5,46 700,46 C707.5,46 713.7,39.8 713.7,32.3 C713.7,21.5 712,23.5 712,21 C712,13.8 717.4,8 724,8 L724,0 Z;M679.6,0 L679.6,8 C684.6,8 688.6,13.8 688.6,21 C688.6,29.6 686.3,34.3 686.3,50.7 C686.3,58.2 692.5,64.4 700,64.4 C707.5,64.4 713.7,58.2 713.7,50.7 C713.7,34.3 711.4,29.6 711.4,21 C711.4,13.8 716.8,8 723.4,8 L723.4,0 Z;M679,0 L679,8 C684,8 688,13.8 688,21 C688,23.5 686.3,21.5 686.3,32.3 C686.3,39.8 692.5,46 700,46 C707.5,46 713.7,39.8 713.7,32.3 C713.7,21.5 712,23.5 712,21 C712,13.8 717.4,8 724,8 L724,0 Z"/></path>
+    <path class="b-main" d="M746.4,0 L746.4,8 C758.3,8 768,17.7 768,29.6 C768,58.7 764.6,79.8 764.6,112.6 C764.6,127.7 777,140 792,140 C807,140 819.4,127.7 819.4,112.6 C819.4,79.8 816,58.7 816,29.6 C816,17.7 825.7,8 837.6,8 L837.6,0 Z"><animate attributeName="d" dur="10.5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M746.4,0 L746.4,8 C758.3,8 768,17.7 768,29.6 C768,58.7 764.6,79.8 764.6,112.6 C764.6,127.7 777,140 792,140 C807,140 819.4,127.7 819.4,112.6 C819.4,79.8 816,58.7 816,29.6 C816,17.7 825.7,8 837.6,8 L837.6,0 Z;M747.6,0 L747.6,8 C759.5,8 769.2,17.2 769.2,28.5 C769.2,61.4 764.6,89.6 764.6,122.4 C764.6,137.5 777,149.8 792,149.8 C807,149.8 819.4,137.5 819.4,122.4 C819.4,89.6 814.8,61.4 814.8,28.5 C814.8,17.2 824.5,8 836.4,8 L836.4,0 Z;M746.4,0 L746.4,8 C758.3,8 768,17.7 768,29.6 C768,58.7 764.6,79.8 764.6,112.6 C764.6,127.7 777,140 792,140 C807,140 819.4,127.7 819.4,112.6 C819.4,79.8 816,58.7 816,29.6 C816,17.7 825.7,8 837.6,8 L837.6,0 Z"/></path>
+    <path class="b-main" d="M851.5,0 L851.5,8 C859,8 865,14 865,21.5 C865,35.3 862.9,40.4 862.9,60.9 C862.9,70.3 870.6,78 880,78 C889.4,78 897.1,70.3 897.1,60.9 C897.1,40.4 895,35.3 895,21.5 C895,14 899.3,8 904.5,8 L904.5,0 Z"><animate attributeName="d" dur="9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M851.5,0 L851.5,8 C859,8 865,14 865,21.5 C865,35.3 862.9,40.4 862.9,60.9 C862.9,70.3 870.6,78 880,78 C889.4,78 897.1,70.3 897.1,60.9 C897.1,40.4 895,35.3 895,21.5 C895,14 899.3,8 904.5,8 L904.5,0 Z;M852.3,0 L852.3,8 C859.8,8 865.8,13.8 865.8,21 C865.8,40.3 862.9,56 862.9,76.5 C862.9,85.9 870.6,93.6 880,93.6 C889.4,93.6 897.1,85.9 897.1,76.5 C897.1,56 894.2,40.3 894.2,21 C894.2,13.8 898.5,8 903.7,8 L903.7,0 Z;M851.5,0 L851.5,8 C859,8 865,14 865,21.5 C865,35.3 862.9,40.4 862.9,60.9 C862.9,70.3 870.6,78 880,78 C889.4,78 897.1,70.3 897.1,60.9 C897.1,40.4 895,35.3 895,21.5 C895,14 899.3,8 904.5,8 L904.5,0 Z"/></path>
+    <path class="b-main" d="M3,0 L3,94.4 C3,117.4 16.5,122 28,122 C42.7,122 53.8,113.7 53.8,95.3 C53.8,62.2 51,42.1 51,28.7 C51,17.3 60.3,8 71.7,8 L71.7,0 Z"><animate attributeName="d" dur="10s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M3,0 L3,94.4 C3,117.4 16.5,122 28,122 C42.7,122 53.8,113.7 53.8,95.3 C53.8,62.2 51,42.1 51,28.7 C51,17.3 60.3,8 71.7,8 L71.7,0 Z;M3,0 L3,110.2 C3,132.2 16,136.6 27,136.6 C41.1,136.6 51.6,128.7 51.6,111.1 C51.6,79.4 49,48.5 49,27.8 C49,16.9 58.3,8 69.7,8 L69.7,0 Z;M3,0 L3,94.4 C3,117.4 16.5,122 28,122 C42.7,122 53.8,113.7 53.8,95.3 C53.8,62.2 51,42.1 51,28.7 C51,17.3 60.3,8 71.7,8 L71.7,0 Z"/></path>
+    <path class="b-main" d="M997,0 L997,74 C997,94 985,98 975,98 C962.2,98 952.6,90.8 952.6,74.8 C952.6,46 955,34 955,26 C955,16.1 949.4,8 942.5,8 L942.5,0 Z"><animate attributeName="d" dur="9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M997,0 L997,74 C997,94 985,98 975,98 C962.2,98 952.6,90.8 952.6,74.8 C952.6,46 955,34 955,26 C955,16.1 949.4,8 942.5,8 L942.5,0 Z;M997,0 L997,92.8 C997,111.8 985.5,115.6 976,115.6 C963.8,115.6 954.7,108.8 954.7,93.6 C954.7,66.2 957,41.6 957,25.1 C957,15.7 951.4,8 944.5,8 L944.5,0 Z;M997,0 L997,74 C997,94 985,98 975,98 C962.2,98 952.6,90.8 952.6,74.8 C952.6,46 955,34 955,26 C955,16.1 949.4,8 942.5,8 L942.5,0 Z"/></path>
+  </svg></div>
+  <div class="blob-wrap"><svg class="blob" viewBox="0 0 1000 1000" preserveAspectRatio="none" focusable="false">
+    <defs><linearGradient id="gBody" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"><stop offset="0" style="stop-color:var(--cover)"/><stop offset=".62" style="stop-color:var(--cover)"/><stop offset="1" style="stop-color:var(--cover-deep)"/></linearGradient></defs>
+    <path class="b-main" d="M30,4 C220,0 360,9 520,4 C680,0 820,8 960,3 C984,2 997,12 998,34 C999,260 995,480 997,680 C999,820 998,900 997,960 L997,1000 L3,1000 L3,960 C3,900 1,840 2,700 C0,520 4,340 2,180 C1,80 2,30 30,4 Z"><animate attributeName="d" dur="21s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M30,4 C220,0 360,9 520,4 C680,0 820,8 960,3 C984,2 997,12 998,34 C999,260 995,480 997,680 C999,820 998,900 997,960 L997,1000 L3,1000 L3,960 C3,900 1,840 2,700 C0,520 4,340 2,180 C1,80 2,30 30,4 Z;M28,6 C210,10 370,2 530,7 C690,11 830,2 962,6 C986,7 998,18 997,40 C996,280 999,470 998,670 C997,830 999,905 997,962 L997,1000 L3,1000 L3,962 C4,905 2,850 3,690 C1,510 5,330 3,190 C2,90 3,36 28,6 Z;M30,4 C220,0 360,9 520,4 C680,0 820,8 960,3 C984,2 997,12 998,34 C999,260 995,480 997,680 C999,820 998,900 997,960 L997,1000 L3,1000 L3,960 C3,900 1,840 2,700 C0,520 4,340 2,180 C1,80 2,30 30,4 Z"/></path>
+  </svg></div>
+  </div>
+  <div class="wrap"><div class="cover-inner"><div class="hero-head">
+  <div class="hero-grid">
+    <div class="hero-main">
+      <h1 class="hero-name"><span class="sr-only">Liang-Yu Lai</span><svg viewBox="-2.8 0 629.6 80.3" aria-hidden="true" focusable="false"><text x="-4.1" y="76.53" textLength="443.37" lengthAdjust="spacingAndGlyphs">LIANGYU</text><text x="471.02" y="76.53" textLength="158.09" lengthAdjust="spacingAndGlyphs">LAI</text></svg></h1>
       <p class="lede">Four cases that show how I underwrite: a NAV facility against a portfolio of fund interests, a sponsor-backed credit, a stake priced against NAV, and research on how portfolio dependence is measured. Each sets out the question, the call and the numbers behind it.</p>
       <p class="print-only print-note">Live version, with a one-page summary for each case: xchl88.github.io</p>
     </div>
     <dl class="contact">
-      <div><dt class="label">Email</dt><dd><span class="email-line"><a id="email-text" href="mailto:liangyu.chloestine.lai@gmail.com">liangyu.chloestine.lai@gmail.com</a></span></dd></div>
+      <div><dt class="label">Email</dt><dd><a href="mailto:liangyu.chloestine.lai@gmail.com">liangyu.chloestine.lai@gmail.com</a></dd></div>
       <div><dt class="label">LinkedIn</dt><dd><a href="https://www.linkedin.com/in/liang-yu-lai/" target="_blank" rel="noopener">linkedin.com/in/liang-yu-lai</a></dd></div>
       <div><dt class="label">Education</dt><dd>MSc Finance with Data Science, UCL, 2025–26</dd></div>
       <div><dt class="label">Based</dt><dd>London · Right to work in the UK</dd></div>
     </dl>
   </div>
+
+  <aside class="notice" aria-label="Read this first">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    <div class="label">Read this first</div>
+    <p>The HgCapital Trust, TeamSystem and Beatrice cases are independent analyses of public information, written as shadow committee memos. TeamSystem and Beatrice were written after the real decisions had been made; HgCapital Trust has not sought the facility analysed. I did not work on any of these transactions, and no company, sponsor, fund or adviser reviewed this work. The dependence case is my UCL MSc dissertation, built on licensed market data.</p>
+  </aside>
+  </div></div></div>
 </header>
 
-<nav class="index-links" aria-label="Sections">
-  <a href="#nav-facility">NAV financing</a>
-  <a href="#teamsystem">Credit</a>
-  <a href="#beatrice">Value</a>
-  <a href="#dependence">Portfolio</a>
-  <a href="#method">Method</a>
-  <a href="#disclosure">Disclosure</a>
+<div class="layout">
+<nav class="projects" aria-label="Projects">
+  <div class="label">Projects</div>
+  <ol class="proj-list">
+    <!-- To add a project: copy one <li>, point href at the new <article id>, and set its number, label and title. -->
+    <li><a href="#nav-facility"><span class="pn" aria-hidden="true">01</span><span class="pt"><span class="pl">NAV financing</span>HgCapital Trust £250m NAV facility</span></a></li>
+    <li><a href="#teamsystem"><span class="pn" aria-hidden="true">02</span><span class="pt"><span class="pl">Credit</span>TeamSystem €700m senior secured notes</span></a></li>
+    <li><a href="#beatrice"><span class="pn" aria-hidden="true">03</span><span class="pt"><span class="pl">Value</span>Beatrice 17.5% stake at £155m</span></a></li>
+    <li><a href="#dependence"><span class="pn" aria-hidden="true">04</span><span class="pt"><span class="pl">Portfolio</span>Equity market dependence at two horizons</span></a></li>
+  </ol>
+  <div class="proj-more"><a href="#cases">Overview</a><a href="#method">Method</a><a href="#disclosure">Disclosure</a></div>
 </nav>
+<main class="wrap">
 
-<aside class="notice" aria-label="Read this first">
-  <div class="label">Read this first</div>
-  <p>The HgCapital Trust, TeamSystem and Beatrice cases are independent analyses of public information, written as shadow committee memos. TeamSystem and Beatrice were written after the real decisions had been made; HgCapital Trust has not sought the facility analysed. I did not work on any of these transactions, and no company, sponsor, fund or adviser reviewed this work. The dependence case is my UCL MSc dissertation, built on licensed market data.</p>
-</aside>
-
-<section class="block" aria-labelledby="q-head">
+<section class="block" id="cases" aria-labelledby="q-head">
   <div class="block-head">
     <h2 id="q-head">What the cases test</h2>
     <p>Lending against a private equity portfolio raises three questions: what ranks ahead of the equity, whether a reported NAV is a price a buyer will pay, and how diversified the portfolio really is. The NAV facility case works through all three on one facility; each of the other cases takes one, on a real asset or market.</p>
   </div>
-  <div class="qrows">
-    <div class="qrow"><div class="label">NAV financing</div><div class="q">How much can be lent against a portfolio of fund interests, and what ranks ahead of the lender?</div><div class="to"><a href="#nav-facility">HgCapital Trust £250m NAV facility</a></div></div>
-    <div class="qrow"><div class="label">Credit</div><div class="q">How much debt does a sponsor-backed company really carry, and what ranks ahead of the equity?</div><div class="to"><a href="#teamsystem">TeamSystem €700m senior secured notes</a></div></div>
-    <div class="qrow"><div class="label">Value</div><div class="q">Is a reported NAV a price a buyer will pay?</div><div class="to"><a href="#beatrice">Beatrice 17.5% stake at £155m</a></div></div>
-    <div class="qrow"><div class="label">Portfolio</div><div class="q">How diversified is a portfolio once dependence is measured at the horizon that matters?</div><div class="to"><a href="#dependence">Equity market dependence at two horizons</a></div></div>
+  <div class="cards">
+    <div class="card go">
+      <div class="card-top"><span class="label">NAV financing</span><span class="idx" aria-hidden="true">01</span></div>
+      <p class="q">How much can be lent against a portfolio of fund interests, and what ranks ahead of the lender?</p>
+      <h3><a href="#nav-facility">HgCapital Trust £250m NAV facility<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></h3>
+      <span class="tag">Public-information case</span>
+      <div class="kfig"><span class="verdict">Approvable to £250m</span><b>16.4%</b><span class="cap">Day-one LTV, against a 30% covenant</span></div>
+    </div>
+    <div class="card go">
+      <div class="card-top"><span class="label">Credit</span><span class="idx" aria-hidden="true">02</span></div>
+      <p class="q">How much debt does a sponsor-backed company really carry, and what ranks ahead of the equity?</p>
+      <h3><a href="#teamsystem">TeamSystem €700m senior secured notes<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></h3>
+      <span class="tag">Public-information case</span>
+      <div class="kfig"><span class="verdict">Approve</span><b>7.21x</b><span class="cap">Adjusted net leverage, against 4.70x as marketed</span></div>
+    </div>
+    <div class="card hold">
+      <div class="card-top"><span class="label">Value</span><span class="idx" aria-hidden="true">03</span></div>
+      <p class="q">Is a reported NAV a price a buyer will pay?</p>
+      <h3><a href="#beatrice">Beatrice 17.5% stake at £155m<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></h3>
+      <span class="tag">Public-information case</span>
+      <div class="kfig"><span class="verdict">Do not match</span><b>£133.1m</b><span class="cap">APV value of the stake, Base case, against a £155m price</span></div>
+    </div>
+    <div class="card find">
+      <div class="card-top"><span class="label">Portfolio</span><span class="idx" aria-hidden="true">04</span></div>
+      <p class="q">How diversified is a portfolio once dependence is measured at the horizon that matters?</p>
+      <h3><a href="#dependence">Equity market dependence at two horizons<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></h3>
+      <span class="tag">Academic research</span>
+      <div class="kfig"><span class="verdict">Horizon matters</span><b>+0.17</b><span class="cap">Weekly minus daily correlation, cross-time-zone pairs (95% CI +0.14 to +0.20)</span></div>
+    </div>
   </div>
 </section>
 
 <!-- ============================ HgCapital Trust NAV facility ============================ -->
-<article class="case" id="nav-facility" aria-labelledby="nav-title">
-  <div class="case-top">
-    <div class="label">NAV financing</div>
-    <h2 id="nav-title">HgCapital Trust: £250m NAV facility against 12 Hg fund interests</h2>
-    <div class="chips"><span class="chip pub">Public-information case</span><span class="chip">Shadow IC memo</span><span class="chip">As of 11 November 2026</span><a class="chip pdf" href="pdf/LiangYuLai_NAV_Facility_Summary.pdf" target="_blank" rel="noopener">One-page summary · PDF</a></div>
-  </div>
-  <div class="case-grid">
-    <div class="rail">
-      <dl>
-        <div><dt class="label">Question</dt><dd class="question">How much would a NAV lender advance against HgT's fund interests, and on what terms?</dd></div>
-        <div><dt class="label">The call</dt><dd><span class="verdict go">Approvable to £250m</span><p class="call-text">Five-year term loan at SONIA + 6.25% plus a 1.5% fee, pari passu with HgT's £450m RCF and conditional on Hg's consent, as general partner, to the security and to a sale on enforcement. Day-one LTV is 16.4% against a 30% covenant, and no named stress causes a loss. The binding risk is £1.8bn of capital calls, not the collateral.</p></dd></div>
-        <div><dt class="label">Context</dt><dd>HgCapital Trust (HgT), a listed trust, holds interests in 12 Hg buyout funds that own more than 60 software and services companies. NAV was £2.4bn at 30 September 2026, with the shares at a 28% discount.</dd></div>
-        <div><dt class="label">Would HgT borrow?</dt><dd>Probably not today: its RCF is cheaper and opting out of calls is free. It would need a lender if the RCF, due September 2029, is not extended before calls peak in years 3–4, or to fund buybacks at the 28% discount, where this facility adds about £71m of NAV over five years. It would push for 5.75%.</dd></div>
-      </dl>
+<article class="case go" id="nav-facility" aria-labelledby="nav-title">
+  <div class="case-head">
+    <div>
+      <div class="kicker"><span class="no" aria-hidden="true">01</span><span class="label">NAV financing</span></div>
+      <h2 id="nav-title">HgCapital Trust: £250m NAV facility against 12 Hg fund interests</h2>
+      <div class="chips"><span class="chip pub">Public-information case</span><span class="chip">Shadow IC memo</span><span class="chip">As of 11 November 2026</span></div>
     </div>
-    <div class="evidence">
-      <dl class="figs">
-        <div class="fig"><dt>16.4%</dt><dd>Day-one LTV once drawn, against a 30% maintenance covenant</dd></div>
-        <div class="fig"><dt>43–51%</dt><dd>Where the facility sits in look-through EV, behind £2.0bn of debt</dd></div>
-        <div class="fig"><dt>11.9x</dt><dd>EBITDA multiple at which a sale at a 15% discount first fails to repay (12.8x at 40%); HgT marks at 22.6x</dd></div>
-        <div class="fig"><dt>10.8%</dt><dd>Lender IRR in the base case and in the combined severe stress</dd></div>
-      </dl>
+    <a class="pdf-btn" href="pdf/LiangYuLai_NAV_Facility_Summary.pdf" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>One-page summary · PDF</a>
+  </div>
 
+  <dl class="decision">
+    <div><dt class="label">Question</dt><dd class="question">How much would a NAV lender advance against HgT's fund interests, and on what terms?</dd></div>
+    <div><dt class="label">The call</dt><dd><span class="verdict">Approvable to £250m</span><p class="call-text">Five-year term loan at SONIA + 6.25% plus a 1.5% fee, pari passu with HgT's £450m RCF and conditional on Hg's consent, as general partner, to the security and to a sale on enforcement. Day-one LTV is 16.4% against a 30% covenant, and no named stress causes a loss. The binding risk is £1.8bn of capital calls, not the collateral.</p></dd></div>
+  </dl>
+
+  <dl class="figs">
+    <div class="fig"><dt>16.4%</dt><dd>Day-one LTV once drawn, against a 30% maintenance covenant</dd></div>
+    <div class="fig"><dt>43–51%</dt><dd>Where the facility sits in look-through EV, behind £2.0bn of debt</dd></div>
+    <div class="fig"><dt>11.9x</dt><dd>EBITDA multiple at which a sale at a 15% discount first fails to repay (12.8x at 40%); HgT marks at 22.6x</dd></div>
+    <div class="fig"><dt>10.8%</dt><dd>Lender IRR in the base case and in the combined severe stress</dd></div>
+  </dl>
+
+  <div class="case-body">
+    <dl class="aside">
+      <div><dt class="label">Context</dt><dd>HgCapital Trust (HgT), a listed trust, holds interests in 12 Hg buyout funds that own more than 60 software and services companies. NAV was £2.4bn at 30 September 2026, with the shares at a 28% discount.</dd></div>
+      <div><dt class="label">Would HgT borrow?</dt><dd>Probably not today: its RCF is cheaper and opting out of calls is free. It would need a lender if the RCF, due September 2029, is not extended before calls peak in years 3–4, or to fund buybacks at the 28% discount, where this facility adds about £71m of NAV over five years. It would push for 5.75%.</dd></div>
+    </dl>
+    <div class="main-col">
       <figure class="chart" aria-labelledby="nav-chart-t">
         <div class="chart-title" id="nav-chart-t">Fall in value under each shock: enterprise value against HgT's NAV per share</div>
         <div class="legend"><span><i style="background:var(--bar-muted)"></i>Enterprise value</span><span><i style="background:var(--accent)"></i>HgT NAV per share</span></div>
@@ -327,7 +689,7 @@ footer{margin-top:56px;padding-block:28px 48px;border-top:2px solid var(--ink)}
             <div class="btag">EV</div><div class="track"><span class="fill muted" style="--w:51.000%"></span></div><div class="bval">−30.6%</div>
             <div class="btag">NAV</div><div class="track"><span class="fill" style="--w:97.667%"></span></div><div class="bval">−58.6%</div>
           </div>
-          <div class="brow pair" aria-hidden="true"><div></div><div class="axis"><span class="first" style="--x:0%">0%</span><span style="--x:50%">−30%</span><span class="last" style="--x:100%">−60%</span></div><div></div></div>
+          <div class="brow pair" aria-hidden="true"><div></div><div class="axis"><span class="first" style="--x:0%">0%</span><span class="mid" style="--x:50%">−30%</span><span class="last" style="--x:100%">−60%</span></div><div></div></div>
         </div>
         <div class="atpricing"><span class="label">Severe case, facility fully drawn</span><span class="ap-vals">LTV 35.3% (covenant 30%) · loan repaid in full · IRR 10.8%</span></div>
         <figcaption>My model. Shocks hit HgT's look-through portfolio band by band at 30 September 2026 (Q3 report, published 5 November 2026), then pass through £522m of fund-level debt and the carry provision to NAV.</figcaption>
@@ -346,38 +708,46 @@ footer{margin-top:56px;padding-block:28px 48px;border-top:2px solid var(--ink)}
         <h3>Why it matters for portfolio lending</h3>
         <p>This case is the trade itself: a loan against LP interests that sit behind company-level and fund-level debt. With debt at 32% of EV, a 20% fall in EBITDA cuts NAV per share by 34%, so covenant headroom has to be set on look-through value, not on the reported NAV.</p>
       </div>
-
-      <div class="prov">
-        <div><h3>Sources</h3><p>HgCapital Trust Q3 report, Interim Report 2026 and Annual Report 2025; Jefferies and Evercore secondary market reviews (July 2026); Cogent Partners via Unquote (January 2009); Proskauer NAV financing survey; Corpay margins via Alternative Credit Investor; Bank of England (SONIA); Limited Partnerships Act 1907.</p></div>
-        <div><h3>Work product</h3><p>6-page memo with appendix. Excel model built from HgT's holding tables: borrowing base, look-through leverage, sizing grid, thirteen scenario paths, sensitivities and a preferred-equity comparison, recalculated independently and in Excel.</p></div>
-      </div>
     </div>
   </div>
+
+  <details class="prov">
+    <summary><span>Sources and work product<span class="hint">6-page memo, Excel model</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="prov-body">
+      <div><h3>Sources</h3><p>HgCapital Trust Q3 report, Interim Report 2026 and Annual Report 2025; Jefferies and Evercore secondary market reviews (July 2026); Cogent Partners via Unquote (January 2009); Proskauer NAV financing survey; Corpay margins via Alternative Credit Investor; Bank of England (SONIA); Limited Partnerships Act 1907.</p></div>
+      <div><h3>Work product</h3><p>6-page memo with appendix. Excel model built from HgT's holding tables: borrowing base, look-through leverage, sizing grid, thirteen scenario paths, sensitivities and a preferred-equity comparison, recalculated independently and in Excel.</p></div>
+    </div>
+  </details>
 </article>
 
 <!-- ============================ TeamSystem ============================ -->
-<article class="case" id="teamsystem" aria-labelledby="ts-title">
-  <div class="case-top">
-    <div class="label">Credit</div>
-    <h2 id="ts-title">TeamSystem €700m 6.50% Senior Secured Notes due 2032</h2>
-    <div class="chips"><span class="chip pub">Public-information case</span><span class="chip">Shadow credit memo</span><span class="chip">As of 23 June 2026</span><a class="chip pdf" href="pdf/LiangYuLai_TeamSystem_Credit_Summary.pdf" target="_blank" rel="noopener">One-page summary · PDF</a></div>
-  </div>
-  <div class="case-grid">
-    <div class="rail">
-      <dl>
-        <div><dt class="label">Question</dt><dd class="question">Approve the notes, and at what yield?</dd></div>
-        <div><dt class="label">The call</dt><dd><span class="verdict go">Approve</span><p class="call-text">Comps put fair value at 7.00% (429bp). The notes priced at 6.50% (379bp over Bunds), about 50bp tight, which a B2/B/B software credit with 90% recurring revenue can carry.</p></dd></div>
-        <div><dt class="label">Context</dt><dd>Italy's leading accounting, tax, payroll and ERP software provider, controlled by Hellman &amp; Friedman since 2021 (69%). The 6NC2 notes redeemed the €300m 2028 notes, repaid the RCF and prefunded about €178m of earn-outs.</dd></div>
-      </dl>
+<article class="case go" id="teamsystem" aria-labelledby="ts-title">
+  <div class="case-head">
+    <div>
+      <div class="kicker"><span class="no" aria-hidden="true">02</span><span class="label">Credit</span></div>
+      <h2 id="ts-title">TeamSystem €700m 6.50% Senior Secured Notes due 2032</h2>
+      <div class="chips"><span class="chip pub">Public-information case</span><span class="chip">Shadow credit memo</span><span class="chip">As of 23 June 2026</span></div>
     </div>
-    <div class="evidence">
-      <dl class="figs">
-        <div class="fig"><dt>7.21x</dt><dd>Adjusted net leverage, against 4.70x as marketed</dd></div>
-        <div class="fig"><dt>7.00%</dt><dd>Comps-implied fair yield; priced at 6.50%</dd></div>
-        <div class="fig"><dt>~53%</dt><dd>Recovery on the notes in a severe-case default</dd></div>
-        <div class="fig"><dt>52% → 28%</dt><dd>Sponsor equity as a share of EV, at 15x and at 10x statutory EBITDA</dd></div>
-      </dl>
+    <a class="pdf-btn" href="pdf/LiangYuLai_TeamSystem_Credit_Summary.pdf" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>One-page summary · PDF</a>
+  </div>
 
+  <dl class="decision">
+    <div><dt class="label">Question</dt><dd class="question">Approve the notes, and at what yield?</dd></div>
+    <div><dt class="label">The call</dt><dd><span class="verdict">Approve</span><p class="call-text">Comps put fair value at 7.00% (429bp). The notes priced at 6.50% (379bp over Bunds), about 50bp tight, which a B2/B/B software credit with 90% recurring revenue can carry.</p></dd></div>
+  </dl>
+
+  <dl class="figs">
+    <div class="fig"><dt>7.21x</dt><dd>Adjusted net leverage, against 4.70x as marketed</dd></div>
+    <div class="fig"><dt>7.00%</dt><dd>Comps-implied fair yield; priced at 6.50%</dd></div>
+    <div class="fig"><dt>~53%</dt><dd>Recovery on the notes in a severe-case default</dd></div>
+    <div class="fig"><dt>52% → 28%</dt><dd>Sponsor equity as a share of EV, at 15x and at 10x statutory EBITDA</dd></div>
+  </dl>
+
+  <div class="case-body">
+    <dl class="aside">
+      <div><dt class="label">Context</dt><dd>Italy's leading accounting, tax, payroll and ERP software provider, controlled by Hellman &amp; Friedman since 2021 (69%). The 6NC2 notes redeemed the €300m 2028 notes, repaid the RCF and prefunded about €178m of earn-outs.</dd></div>
+    </dl>
+    <div class="main-col">
       <figure class="chart" aria-labelledby="ts-chart-t">
         <div class="chart-title" id="ts-chart-t">Net leverage at 30 June 2026, pro forma for the notes</div>
         <div class="rows">
@@ -403,38 +773,46 @@ footer{margin-top:56px;padding-block:28px 48px;border-top:2px solid var(--ink)}
         <h3>Why it matters for portfolio lending</h3>
         <p>A fund-level lender sits above structures like this one. The marketed 4.70x left out €963m of HoldCo PIK and earn-out claims that rank ahead of the sponsor's equity, and that equity is the collateral behind a NAV loan. It is geared to the multiple: on adjusted net debt of €3,804m, equity is 52% of enterprise value at 15x statutory EBITDA and 28% at 10x, so a five-turn fall removes about 64% of its value.</p>
       </div>
-
-      <div class="prov">
-        <div><h3>Sources</h3><p>TeamSystem Q1 and H1 2026 reports; new-issue terms and pricing (CreditFlow Research); Euro HY OAS (ICE BofA via FRED); Bundesbank zero-coupon curve.</p></div>
-        <div><h3>Work product</h3><p>7-page memo with appendix. Excel model covering sources and uses, pro forma capital structure, cash flow, four operating cases, recovery and nine-issue comps.</p></div>
-      </div>
     </div>
   </div>
+
+  <details class="prov">
+    <summary><span>Sources and work product<span class="hint">7-page memo, Excel model</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="prov-body">
+      <div><h3>Sources</h3><p>TeamSystem Q1 and H1 2026 reports; new-issue terms and pricing (CreditFlow Research); Euro HY OAS (ICE BofA via FRED); Bundesbank zero-coupon curve.</p></div>
+      <div><h3>Work product</h3><p>7-page memo with appendix. Excel model covering sources and uses, pro forma capital structure, cash flow, four operating cases, recovery and nine-issue comps.</p></div>
+    </div>
+  </details>
 </article>
 
 <!-- ============================ Beatrice ============================ -->
-<article class="case" id="beatrice" aria-labelledby="bea-title">
-  <div class="case-top">
-    <div class="label">Value</div>
-    <h2 id="bea-title">Beatrice Offshore Wind, 17.5% stake at £155m</h2>
-    <div class="chips"><span class="chip pub">Public-information case</span><span class="chip">Shadow IC memo</span><span class="chip">As of 15 June 2026</span><a class="chip pdf" href="pdf/LiangYuLai_Beatrice_Valuation_Summary.pdf" target="_blank" rel="noopener">One-page summary · PDF</a></div>
-  </div>
-  <div class="case-grid">
-    <div class="rail">
-      <dl>
-        <div><dt class="label">Question</dt><dd class="question">Should co-owner Equitix match £155m under its pre-emption right?</dd></div>
-        <div><dt class="label">The call</dt><dd><span class="verdict hold">Do not match</span><p class="call-text">On public evidence the stake is worth £133.1m, so the price is 16.5% above value and returns 4.9%. Match only if four diligence gates clear: P50 of at least 2,300 GWh, life to 2054, a 15% post-subsidy cost cut and merchant prices 10% above TRIG's curve.</p></dd></div>
-        <div><dt class="label">Context</dt><dd>TRIG agreed to sell its 17.5% of Beatrice (588 MW, Outer Moray Firth) for about £155m, 4% below its 31 December 2025 carrying value. Equitix exercised its pre-emption right; the memo tests that decision.</dd></div>
-      </dl>
+<article class="case hold" id="beatrice" aria-labelledby="bea-title">
+  <div class="case-head">
+    <div>
+      <div class="kicker"><span class="no" aria-hidden="true">03</span><span class="label">Value</span></div>
+      <h2 id="bea-title">Beatrice Offshore Wind, 17.5% stake at £155m</h2>
+      <div class="chips"><span class="chip pub">Public-information case</span><span class="chip">Shadow IC memo</span><span class="chip">As of 15 June 2026</span></div>
     </div>
-    <div class="evidence">
-      <dl class="figs">
-        <div class="fig"><dt>£133.1m</dt><dd>APV value of the stake, Base case</dd></div>
-        <div class="fig"><dt>4.9%</dt><dd>Equity IRR at £155m (1.12x cash multiple)</dd></div>
-        <div class="fig"><dt>96%</dt><dd>Share of enterprise value earned before the CfD ends in 2033–34</dd></div>
-        <div class="fig"><dt>23–32%</dt><dd>Discount to NAV of listed wind funds, 12 June 2026</dd></div>
-      </dl>
+    <a class="pdf-btn" href="pdf/LiangYuLai_Beatrice_Valuation_Summary.pdf" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>One-page summary · PDF</a>
+  </div>
 
+  <dl class="decision">
+    <div><dt class="label">Question</dt><dd class="question">Should co-owner Equitix match £155m under its pre-emption right?</dd></div>
+    <div><dt class="label">The call</dt><dd><span class="verdict">Do not match</span><p class="call-text">On public evidence the stake is worth £133.1m, so the price is 16.5% above value and returns 4.9%. Match only if four diligence gates clear: P50 of at least 2,300 GWh, life to 2054, a 15% post-subsidy cost cut and merchant prices 10% above TRIG's curve.</p></dd></div>
+  </dl>
+
+  <dl class="figs">
+    <div class="fig"><dt>£133.1m</dt><dd>APV value of the stake, Base case</dd></div>
+    <div class="fig"><dt>4.9%</dt><dd>Equity IRR at £155m (1.12x cash multiple)</dd></div>
+    <div class="fig"><dt>96%</dt><dd>Share of enterprise value earned before the CfD ends in 2033–34</dd></div>
+    <div class="fig"><dt>23–32%</dt><dd>Discount to NAV of listed wind funds, 12 June 2026</dd></div>
+  </dl>
+
+  <div class="case-body">
+    <dl class="aside">
+      <div><dt class="label">Context</dt><dd>TRIG agreed to sell its 17.5% of Beatrice (588 MW, Outer Moray Firth) for about £155m, 4% below its 31 December 2025 carrying value. Equitix exercised its pre-emption right; the memo tests that decision.</dd></div>
+    </dl>
+    <div class="main-col">
       <figure class="chart" aria-labelledby="bea-chart-t">
         <div class="chart-title" id="bea-chart-t">Where £155m sits: value of the 17.5% stake, £m</div>
         <div class="legend"><span><i style="background:var(--hold)"></i>Price paid (dashed line)</span><span><i style="background:var(--accent)"></i>Values</span></div>
@@ -444,7 +822,7 @@ footer{margin-top:56px;padding-block:28px 48px;border-top:2px solid var(--ink)}
           <div class="brow"><div class="blabel">Buyer case B: 35-year life, merchant +10%, 15% post-CfD cost cut</div><div class="track line ref"><span class="dot ring" style="--x:77.857%"></span></div><div class="bval">154.5</div></div>
           <div class="brow"><div class="blabel">Price paid</div><div class="track line ref"><span class="dot price" style="--x:78.571%"></span></div><div class="bval">155.0</div></div>
           <div class="brow"><div class="blabel">TRIG carrying value, 31 December 2025</div><div class="track line ref"><span class="dot" style="--x:87.857%"></span></div><div class="bval">161.5</div></div>
-          <div class="brow" aria-hidden="true"><div class="axis"><span class="first" style="--x:0%">100</span><span style="--x:28.571%">120</span><span style="--x:57.143%">140</span><span style="--x:85.714%">160</span><span class="last" style="--x:100%">170</span></div><div></div></div>
+          <div class="brow" aria-hidden="true"><div class="axis"><span class="first" style="--x:0%">100</span><span class="mid" style="--x:28.571%">120</span><span style="--x:57.143%">140</span><span style="--x:85.714%">160</span><span class="last minor" style="--x:100%">170</span></div><div></div></div>
         </div>
         <figcaption>Source: author's valuation model (APV at phase-specific rates, values at 31 March 2026); TRIG RNS, 15 June 2026; listed-fund closing prices and NAVs at 12 June 2026.</figcaption>
       </figure>
@@ -462,38 +840,46 @@ footer{margin-top:56px;padding-block:28px 48px;border-top:2px solid var(--ink)}
         <h3>Why it matters for portfolio lending</h3>
         <p>Every NAV mark raises the same question: what would a buyer pay? Here private buyers paid close to NAV while listed funds holding similar cash flows traded 23–32% below it. TRIG sold Beatrice 4% below NAV while buying back its own shares at about 35% below.</p>
       </div>
-
-      <div class="prov">
-        <div><h3>Sources</h3><p>TRIG RNS (15 June 2026), 2025 Annual Report and Q1 2026 NAV update; Beatrice SPV and holdco accounts (Companies House SC350248, SC528855); LCCC; Elexon; Open-Meteo ERA5; Bank of England; FT Markets closing prices.</p></div>
-        <div><h3>Work product</h3><p>16-page memo with appendix. APV model (FY2027–FY2056, three scenarios, five deal-timing structures) and a data pack built from the public sources listed.</p></div>
-      </div>
     </div>
   </div>
+
+  <details class="prov">
+    <summary><span>Sources and work product<span class="hint">16-page memo, APV model</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="prov-body">
+      <div><h3>Sources</h3><p>TRIG RNS (15 June 2026), 2025 Annual Report and Q1 2026 NAV update; Beatrice SPV and holdco accounts (Companies House SC350248, SC528855); LCCC; Elexon; Open-Meteo ERA5; Bank of England; FT Markets closing prices.</p></div>
+      <div><h3>Work product</h3><p>16-page memo with appendix. APV model (FY2027–FY2056, three scenarios, five deal-timing structures) and a data pack built from the public sources listed.</p></div>
+    </div>
+  </details>
 </article>
 
 <!-- ============================ Dependence research ============================ -->
-<article class="case" id="dependence" aria-labelledby="dep-title">
-  <div class="case-top">
-    <div class="label">Portfolio</div>
-    <h2 id="dep-title">Global equity market dependence at two horizons</h2>
-    <div class="chips"><span class="chip">Academic research</span><span class="chip">UCL MSc dissertation</span><span class="chip">August 2026</span><a class="chip pdf" href="pdf/LiangYuLai_Dependence_Research_Summary.pdf" target="_blank" rel="noopener">One-page summary · PDF</a></div>
-  </div>
-  <div class="case-grid">
-    <div class="rail">
-      <dl>
-        <div><dt class="label">Question</dt><dd class="question">Does sampling daily or weekly change the dependence a risk model measures, and the risk a portfolio then realises?</dd></div>
-        <div><dt class="label">Finding</dt><dd><span class="verdict find">Horizon matters</span><p class="call-text">Measured dependence changes with the sampling horizon, mostly in pairs of markets that close at different times. Whether that changes realised risk depends on the portfolio's constraints.</p></dd></div>
-        <div><dt class="label">Data</dt><dd>Fourteen equity markets across the Americas, EMEA and Asia-Pacific, 2005–2025, from LSEG: 3,579 common trading days, 1,056 weeks, 91 pairs. Five questions were registered before estimation.</dd></div>
-      </dl>
+<article class="case find" id="dependence" aria-labelledby="dep-title">
+  <div class="case-head">
+    <div>
+      <div class="kicker"><span class="no" aria-hidden="true">04</span><span class="label">Portfolio</span></div>
+      <h2 id="dep-title">Global equity market dependence at two horizons</h2>
+      <div class="chips"><span class="chip">Academic research</span><span class="chip">UCL MSc dissertation</span><span class="chip">August 2026</span></div>
     </div>
-    <div class="evidence">
-      <dl class="figs">
-        <div class="fig"><dt>+0.17</dt><dd>Weekly minus daily correlation, cross-time-zone pairs (95% CI +0.14 to +0.20)</dd></div>
-        <div class="fig"><dt>63 of 63</dt><dd>Cross-time-zone pairs where weekly correlation is higher</dd></div>
-        <div class="fig"><dt>+0.017</dt><dd>Gap per hour of closing-time separation (t = 3.6)</dd></div>
-        <div class="fig"><dt>60.4 → 72.6</dt><dd>Total connectedness (%), daily to weekly</dd></div>
-      </dl>
+    <a class="pdf-btn" href="pdf/LiangYuLai_Dependence_Research_Summary.pdf" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>One-page summary · PDF</a>
+  </div>
 
+  <dl class="decision">
+    <div><dt class="label">Question</dt><dd class="question">Does sampling daily or weekly change the dependence a risk model measures, and the risk a portfolio then realises?</dd></div>
+    <div><dt class="label">Finding</dt><dd><span class="verdict">Horizon matters</span><p class="call-text">Measured dependence changes with the sampling horizon, mostly in pairs of markets that close at different times. Whether that changes realised risk depends on the portfolio's constraints.</p></dd></div>
+  </dl>
+
+  <dl class="figs">
+    <div class="fig"><dt>+0.17</dt><dd>Weekly minus daily correlation, cross-time-zone pairs (95% CI +0.14 to +0.20)</dd></div>
+    <div class="fig"><dt>63 of 63</dt><dd>Cross-time-zone pairs where weekly correlation is higher</dd></div>
+    <div class="fig"><dt>+0.017</dt><dd>Gap per hour of closing-time separation (t = 3.6)</dd></div>
+    <div class="fig"><dt>60.4 → 72.6</dt><dd>Total connectedness (%), daily to weekly</dd></div>
+  </dl>
+
+  <div class="case-body">
+    <dl class="aside">
+      <div><dt class="label">Data</dt><dd>Fourteen equity markets across the Americas, EMEA and Asia-Pacific, 2005–2025, from LSEG: 3,579 common trading days, 1,056 weeks, 91 pairs. Five questions were registered before estimation.</dd></div>
+    </dl>
+    <div class="main-col">
       <figure class="chart" aria-labelledby="dep-chart-t">
         <div class="chart-title" id="dep-chart-t">Average pairwise return correlation, 2005–2025</div>
         <div class="legend"><span><i style="background:var(--bar-muted)"></i>Daily</span><span><i style="background:var(--accent)"></i>Weekly</span></div>
@@ -513,7 +899,7 @@ footer{margin-top:56px;padding-block:28px 48px;border-top:2px solid var(--ink)}
             <div class="btag">Daily</div><div class="track"><span class="fill muted" style="--w:61.486%"></span></div><div class="bval">0.430</div>
             <div class="btag">Weekly</div><div class="track"><span class="fill" style="--w:67.614%"></span></div><div class="bval">0.473</div>
           </div>
-          <div class="brow pair" aria-hidden="true"><div></div><div class="axis"><span class="first" style="--x:0%">0</span><span style="--x:28.571%">0.2</span><span style="--x:57.143%">0.4</span><span style="--x:85.714%">0.6</span><span class="last" style="--x:100%">0.7</span></div><div></div></div>
+          <div class="brow pair" aria-hidden="true"><div></div><div class="axis"><span class="first" style="--x:0%">0</span><span style="--x:28.571%">0.2</span><span style="--x:57.143%">0.4</span><span style="--x:85.714%">0.6</span><span class="last minor" style="--x:100%">0.7</span></div><div></div></div>
         </div>
         <figcaption>Local-currency price indices from LSEG Workspace. Daily: 3,579 common trading days. Weekly: 1,056 weeks, built from each market's last close in each ISO week.</figcaption>
       </figure>
@@ -531,13 +917,16 @@ footer{margin-top:56px;padding-block:28px 48px;border-top:2px solid var(--ink)}
         <h3>Why it matters for portfolio lending</h3>
         <p>In listed markets, daily data show the lowest dependence for markets whose prices are recorded furthest apart in time, and the gap to weekly data grows with that separation. Private holdings are marked quarterly and their valuations are smoothed, a related problem known as stale pricing, which this study does not test. For a NAV portfolio, the implication is to read diversification from quarterly marks with caution and to stress holdings together rather than one at a time.</p>
       </div>
-
-      <div class="prov">
-        <div><h3>Data and code</h3><p>LSEG Workspace index data. Python pipeline with version-controlled pre-registration files and audit scripts that tie the headline figures in the text to stored output.</p></div>
-        <div><h3>Work product</h3><p>Dissertation (main report and appendix), the full unabridged manuscript and code.</p></div>
-      </div>
     </div>
   </div>
+
+  <details class="prov">
+    <summary><span>Data, code and work product<span class="hint">Dissertation, Python pipeline</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="prov-body">
+      <div><h3>Data and code</h3><p>LSEG Workspace index data. Python pipeline with version-controlled pre-registration files and audit scripts that tie the headline figures in the text to stored output.</p></div>
+      <div><h3>Work product</h3><p>Dissertation (main report and appendix), the full unabridged manuscript and code.</p></div>
+    </div>
+  </details>
 </article>
 
 <!-- ============================ Method ============================ -->
@@ -564,17 +953,61 @@ footer{margin-top:56px;padding-block:28px 48px;border-top:2px solid var(--ink)}
   </div>
 </section>
 
-<footer>
-  <div class="foot">
-    <p>Each case links a one-page summary (PDF). Full memos, models and source lists are available on request.</p>
-    <div class="links">
-      <span class="num">liangyu.chloestine.lai@gmail.com</span>
-      <a href="https://www.linkedin.com/in/liang-yu-lai/" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-  </div>
-</footer>
-
+</main>
 </div>
 
+<footer class="site-foot">
+  <div class="blob-wrap" aria-hidden="true"><svg class="blob" viewBox="0 0 1000 1000" preserveAspectRatio="none" focusable="false">
+    <defs><linearGradient id="gFootBody" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"><stop offset="0" style="stop-color:var(--cover-deep)"/><stop offset=".3" style="stop-color:var(--cover)"/><stop offset="1" style="stop-color:var(--cover)"/></linearGradient><linearGradient id="gFootSoft" gradientUnits="userSpaceOnUse" x1="0" y1="850" x2="0" y2="1010"><stop offset="0" style="stop-color:var(--cover-deep)"/><stop offset="1" style="stop-color:color-mix(in srgb,#0B0507 45%,var(--page))"/></linearGradient></defs>
+    <path class="b-soft" d="M560,930 C640,860 820,850 930,880 C990,896 1004,960 980,992 C940,1004 760,1000 640,996 C580,994 520,968 560,930 Z"><animate attributeName="d" dur="17s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M560,930 C640,860 820,850 930,880 C990,896 1004,960 980,992 C940,1004 760,1000 640,996 C580,994 520,968 560,930 Z;M600,940 C690,880 860,872 950,900 C996,914 1000,968 972,994 C930,1004 770,998 660,998 C600,998 560,972 600,940 Z;M560,930 C640,860 820,850 930,880 C990,896 1004,960 980,992 C940,1004 760,1000 640,996 C580,994 520,968 560,930 Z"/></path>
+    <path class="b-main" d="M40,18 C180,2 330,26 500,12 C660,0 820,22 945,8 C985,4 1000,40 996,120 C992,300 1000,520 994,700 C990,820 1000,880 975,930 C950,978 880,995 790,975 C690,952 620,1000 500,990 C380,980 330,945 220,965 C130,982 50,1000 18,950 C0,920 6,820 4,680 C2,500 12,320 6,160 C2,70 4,30 40,18 Z"><animate attributeName="d" dur="21s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M40,18 C180,2 330,26 500,12 C660,0 820,22 945,8 C985,4 1000,40 996,120 C992,300 1000,520 994,700 C990,820 1000,880 975,930 C950,978 880,995 790,975 C690,952 620,1000 500,990 C380,980 330,945 220,965 C130,982 50,1000 18,950 C0,920 6,820 4,680 C2,500 12,320 6,160 C2,70 4,30 40,18 Z;M30,10 C200,24 340,4 510,18 C670,30 830,2 950,16 C992,22 998,70 994,150 C990,330 1000,500 996,690 C994,810 998,890 970,940 C940,990 860,968 770,990 C680,1000 600,960 490,975 C380,990 310,1000 200,980 C110,962 40,990 14,940 C2,900 10,800 6,660 C2,480 0,300 8,140 C12,60 0,16 30,10 Z;M40,18 C180,2 330,26 500,12 C660,0 820,22 945,8 C985,4 1000,40 996,120 C992,300 1000,520 994,700 C990,820 1000,880 975,930 C950,978 880,995 790,975 C690,952 620,1000 500,990 C380,980 330,945 220,965 C130,982 50,1000 18,950 C0,920 6,820 4,680 C2,500 12,320 6,160 C2,70 4,30 40,18 Z"/></path>
+  </svg></div>
+  <div class="wrap"><div class="foot">
+    <div>
+      <div class="foot-name">Liang<span class="hy" aria-hidden="true">-</span>Yu Lai</div>
+    </div>
+    <div class="links">
+      <a class="num" href="mailto:liangyu.chloestine.lai@gmail.com">liangyu.chloestine.lai@gmail.com</a>
+      <a href="https://www.linkedin.com/in/liang-yu-lai/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="totop" href="#top">Back to top<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a>
+    </div>
+  </div></div>
+</footer>
+
+<script>
+/* Progressive enhancement only: highlights the section in view in the top bar and project menu, and freezes the fluid shapes for reduced motion. The page works without it. */
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('svg.blob').forEach(function(s){if(s.pauseAnimations)s.pauseAnimations();});}
+(function(){
+  var bar=document.querySelector('.toplinks');
+  var links=[].slice.call(document.querySelectorAll('.toplinks a[href^="#"], .projects a[href^="#"]'));
+  if(!links.length) return;
+  var ids=[]; links.forEach(function(a){var id=a.getAttribute('href').slice(1); if(ids.indexOf(id)<0 && document.getElementById(id)) ids.push(id);});
+  var secs=ids.map(function(id){return document.getElementById(id);}).sort(function(a,b){return a.compareDocumentPosition(b)&4?-1:1;});
+  var current=null, ticking=false;
+  function update(){
+    ticking=false;
+    var line=window.innerHeight*0.3, id=null;
+    for(var i=0;i<secs.length;i++){ if(secs[i].getBoundingClientRect().top<=line) id=secs[i].id; }
+    if((window.innerHeight+window.scrollY)>=document.documentElement.scrollHeight-2) id=secs[secs.length-1].id;
+    if(id===current) return;
+    current=id;
+    links.forEach(function(a){
+      if(a.getAttribute('href')==='#'+id){
+        a.setAttribute('aria-current','location');
+        var pj=a.closest('.projects');
+        if(pj && pj.scrollHeight>pj.clientHeight){var t=a.offsetTop-pj.offsetTop, b=t+a.offsetHeight; if(t<pj.scrollTop) pj.scrollTop=t-8; else if(b>pj.scrollTop+pj.clientHeight) pj.scrollTop=b-pj.clientHeight+8;}
+        if(bar && bar.contains(a) && a.offsetParent){
+          var l=a.offsetLeft-bar.offsetLeft, r=l+a.offsetWidth;
+          if(l<bar.scrollLeft) bar.scrollLeft=l-16;
+          else if(r>bar.scrollLeft+bar.clientWidth) bar.scrollLeft=r-bar.clientWidth+40;
+        }
+      } else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } },{passive:true});
+  window.addEventListener('resize',update);
+  update();
+})();
+</script>
 </body>
 </html>
